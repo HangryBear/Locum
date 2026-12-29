@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f4">
   <title>Locum</title>
-  <script>if (window.accountsStorage) document.documentElement.classList.add("electron-app");</script>
+  <script>document.documentElement.classList.add(window.accountsStorage ? "electron-app" : "browser-test");</script>
   <style>
     :root {
       color-scheme: light;
@@ -28,12 +28,8 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 14px; }
-    #electronRequired { display: none; }
-    html:not(.electron-app) body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-    html:not(.electron-app) body > :not(#electronRequired) { display: none !important; }
-    html:not(.electron-app) #electronRequired { display: block; width: min(560px, 100%); padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
-    html:not(.electron-app) #electronRequired h1 { margin: 0 0 12px; font-size: 22px; }
-    html:not(.electron-app) #electronRequired p { margin: 0; color: var(--muted); line-height: 1.6; }
+    #browserWarning { display: none; padding: 12px 20px; background: #fff1e7; border-bottom: 1px solid #edc9ae; color: #633b20; text-align: center; font-size: 12px; line-height: 1.5; }
+    html.browser-test #browserWarning { display: block; }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .app { min-height: 100vh; }
@@ -236,10 +232,7 @@
   </style>
 </head>
 <body>
-  <section id="electronRequired" role="alert">
-    <h1>Install Locum for Windows</h1>
-    <p>This dashboard only runs in the installed Windows application. Download and install the Windows installer, then launch Locum from the Start menu. Opening this HTML file directly is not supported.</p>
-  </section>
+  <aside id="browserWarning" role="alert"><strong>Browser testing only:</strong> This copy saves data in this browser, separately from the installed app. Browser data may be cleared and does not have automatic recovery backups. Do not use real account records here; use the installed Windows app for normal use.</aside>
   <div class="app">
     <div class="shell layout">
       <aside class="sidebar">
@@ -264,7 +257,7 @@
           <button class="nav-button" data-view="tax"><span class="nav-icon">%</span><span>Tax</span></button>
           <button class="nav-button" data-view="settings"><span class="nav-icon">⚙</span><span>Settings & backups</span></button>
         </nav>
-        <p class="sidebar-note">Your records are saved locally in Documents\Locum.</p>
+        <p class="sidebar-note" id="storageNote">Your records are saved locally in Documents\Locum.</p>
       </aside>
       <main id="mainContent"></main>
     </div>
@@ -282,8 +275,9 @@
   <script>
     (() => {
       "use strict";
-      if (!window.accountsStorage) return;
-      const APP_VERSION = "1.3.0";
+      const isBrowserTest = !window.accountsStorage;
+      const BROWSER_STATE_KEY = "locum.testing.accounts.v1";
+      const APP_VERSION = "1.3.1";
       const CURRENCY_CODES = ["GBP", "EUR", "USD", "CAD", "AUD", "NZD", "CHF", "JPY", "CNY", "INR", "SGD", "HKD", "ZAR", "AED", "SEK", "NOK", "DKK", "PLN", "BRL"];
       const COUNTRY_SUGGESTIONS = ["Scotland", "England", "Wales", "Northern Ireland", "Ireland", "United States", "Canada", "Australia", "New Zealand"];
       const initialState = {
@@ -435,6 +429,14 @@
         }
       }
       async function loadData() {
+        if (isBrowserTest) {
+          const saved = localStorage.getItem(BROWSER_STATE_KEY);
+          if (!saved) return structuredClone(initialState);
+          const parsed = JSON.parse(saved);
+          if (!validState(parsed)) throw new Error("The browser testing data is not a supported dashboard backup. Import a valid JSON backup from Settings.");
+          desktopStorageInfo = { dataDirectory: "This browser only · testing data", backupCount: 0 };
+          return parsed;
+        }
         const result = await window.accountsStorage.load();
         desktopStorageInfo = result.info;
         if (result.state) {
@@ -455,9 +457,14 @@
       function updateSaveIndicator() {
         const indicator = document.getElementById("saveIndicator");
         const text = document.getElementById("saveText");
+        document.getElementById("storageNote").textContent = isBrowserTest
+          ? "Testing data is saved in this browser only."
+          : "Your records are saved locally in Documents\\Locum.";
         indicator.classList.toggle("error", Boolean(saveFailure));
-        text.textContent = saveFailure ? "Save or backup failed" : isSaving ? "Saving data and backup…" : "Saved to local files";
-        indicator.title = saveFailure || "Each saved change is written to the local accounts file and a separate recovery copy.";
+        text.textContent = saveFailure ? "Save or backup failed" : isSaving ? "Saving data and backup…" : isBrowserTest ? "Saved in this browser · testing only" : "Saved to local files";
+        indicator.title = saveFailure || (isBrowserTest
+          ? "Testing data is saved only in this browser and does not have automatic recovery backups."
+          : "Each saved change is written to the local accounts file and a separate recovery copy.");
       }
       async function saveData() {
         if (storageLoadFailed) {
@@ -469,15 +476,22 @@
         isSaving = true;
         updateSaveIndicator();
         try {
-          const result = await window.accountsStorage.save(JSON.parse(serialized));
-          desktopStorageInfo = result.info;
+          if (isBrowserTest) {
+            localStorage.setItem(BROWSER_STATE_KEY, serialized);
+            desktopStorageInfo = { dataDirectory: "This browser only · testing data", backupCount: 0 };
+          } else {
+            const result = await window.accountsStorage.save(JSON.parse(serialized));
+            desktopStorageInfo = result.info;
+          }
           lastSavedState = serialized;
           saveFailure = "";
           isSaving = false;
           updateSaveIndicator();
           return true;
         } catch (error) {
-          saveFailure = `Could not save both the accounts file and recovery copy: ${error.message}`;
+          saveFailure = isBrowserTest
+            ? `Could not save browser testing data: ${error.message}`
+            : `Could not save both the accounts file and recovery copy: ${error.message}`;
           isSaving = false;
           updateSaveIndicator();
           showToast(saveFailure + " The change remains unsaved.", true);
@@ -930,7 +944,7 @@
               <div class="tool-filters">${key === "income" ? `<input class="search" id="invoiceFilterInput" type="search" placeholder="Invoice number…" value="${esc(invoiceNumberFilter)}" aria-label="Filter by invoice number"><select class="select" id="incomeFilter" aria-label="Payment status"><option value="all" ${incomeFilter === "all" ? "selected" : ""}>All payments</option><option value="open" ${incomeFilter === "open" ? "selected" : ""}>Unpaid</option><option value="paid" ${incomeFilter === "paid" ? "selected" : ""}>Paid</option></select>` : ""}
              </div></div>
             <div class="table-wrap"><table><thead><tr>${cols}</tr></thead><tbody>${tableRows || `<tr><td class="empty" colspan="${colspan}">No entries match. Add an entry to get started.</td></tr>`}</tbody></table></div>
-          </section><p class="footer-note">Changes are saved to the local accounts file with a full recovery copy after every edit.</p>`;
+          </section><p class="footer-note">${isBrowserTest ? "Testing changes are saved in this browser only and do not create automatic recovery copies." : "Changes are saved to the local accounts file with a full recovery copy after every edit."}</p>`;
       }
       function renderClientSummary() {
         const work = recordsForPeriod("income").filter(item => !isFutureWork(item));
@@ -967,7 +981,9 @@
         const countrySuggestions = COUNTRY_SUGGESTIONS.map(country => `<option value="${esc(country)}"></option>`).join("");
         const accountingPeriod = yearBounds();
         const latestBackup = desktopStorageInfo?.latestBackup;
-        const latestText = latestBackup
+        const latestText = isBrowserTest
+          ? "Browser testing data has no automatic recovery copies."
+          : latestBackup
           ? `Latest recovery copy: ${esc(latestBackup)} · ${desktopStorageInfo.backupCount} saved.`
           : "A recovery copy is created with each saved change.";
         return `${pageHead("Settings & backups", "Manage your company details and protect your records.")}
@@ -981,18 +997,18 @@
               <div class="setting-row"><div><strong>Accounting year starts</strong><small>${currentYear}: ${dateText(accountingPeriod[0])} to ${dateText(accountingPeriod[1])}</small></div><div style="display:flex;gap:8px;align-items:center"><select class="select" id="accountingStartMonth" aria-label="Accounting year start month">${monthOptions}</select><input id="accountingStartDay" type="number" min="1" max="${new Date(2001, Number(state.settings.accountingYearStartMonth), 0).getDate()}" value="${Number(state.settings.accountingYearStartDay)}" aria-label="Accounting year start day"></div></div>
               <div class="setting-row"><div><strong>Home address</strong><small>Used as the route origin when looking up work mileage.</small></div><label class="field"><input id="homeAddressInput" type="text" value="${esc(state.settings.homeAddress || "")}" aria-label="Home address" autocomplete="street-address"></label></div>
             </section>
-            <section class="card setting-section"><h2>Automatic local file backup</h2><p class="setting-intro">Every saved change is written to a local JSON file and a full timestamped recovery copy. All recovery copies are kept. This folder is inside Documents; if Documents is OneDrive-backed, OneDrive may sync the files.</p>
-              <div class="notice neutral">Data folder: ${esc(desktopStorageInfo?.dataDirectory || "Documents\\Locum")}<br>${latestText}</div>
-              <div class="backup-buttons" style="margin-top:14px"><button class="button" id="openDataFolder">Open data folder</button><button class="button" id="retrySave" ${saveFailure && !storageLoadFailed ? "" : "hidden"}>Retry saving changes</button><button class="button" id="restoreBackup">⇧ Import / restore JSON backup</button><input class="file-input" id="restoreSettingsFile" type="file" accept=".json,application/json"></div>
+            <section class="card setting-section"><h2>${isBrowserTest ? "Browser testing data" : "Automatic local file backup"}</h2><p class="setting-intro">${isBrowserTest ? "Testing changes are saved in this browser only. They are separate from the installed app and may be cleared by the browser. Export a JSON copy to keep test data or import the demo-data.json file." : "Every saved change is written to a local JSON file and a full timestamped recovery copy. All recovery copies are kept. This folder is inside Documents; if Documents is OneDrive-backed, OneDrive may sync the files."}</p>
+              <div class="notice neutral">${isBrowserTest ? "Storage: this browser only · testing data" : `Data folder: ${esc(desktopStorageInfo?.dataDirectory || "Documents\\Locum")}`}<br>${latestText}</div>
+              <div class="backup-buttons" style="margin-top:14px">${isBrowserTest ? `<button class="button" id="exportJsonBackup">⇩ Export JSON backup</button>` : `<button class="button" id="openDataFolder">Open data folder</button>`}<button class="button" id="retrySave" ${saveFailure && !storageLoadFailed ? "" : "hidden"}>Retry saving changes</button><button class="button" id="restoreBackup">⇧ Import / restore JSON backup</button><input class="file-input" id="restoreSettingsFile" type="file" accept=".json,application/json"></div>
             </section>
           </div><div>
             <section class="card setting-section"><h2>Export your records</h2><p class="setting-intro">Download income, expenses, dividends and pension as separate sheets in an OpenDocument spreadsheet (.ods). Dates use UK day/month/year format.</p>
               <button class="button primary" id="exportSettings">⇩ Export .ods spreadsheet</button>
             </section>
-            <section class="card setting-section"><h2>Application version</h2><p class="setting-intro">Installed version <strong>${APP_VERSION}</strong>. Releases use semantic versioning: patch updates increment the final number (for example 1.1.2), feature releases increment the middle number.</p></section>
+            <section class="card setting-section"><h2>Application version</h2><p class="setting-intro">${isBrowserTest ? "Testing" : "Installed"} version <strong>${APP_VERSION}</strong>. Releases use semantic versioning: patch updates increment the final number (for example 1.1.2), feature releases increment the middle number.</p></section>
             <section class="card setting-section"><h2>Important notes</h2>
-              <div class="notice">On first launch, import an existing JSON backup if you have one. Otherwise, the installed app starts with an empty accounts file.</div>
-              <div class="notice neutral">The live JSON file and all automatic recovery copies are in the folder shown here. Keep enough free disk space because backups are never automatically deleted.</div>
+              <div class="notice">${isBrowserTest ? "This browser testing mode is for trying the interface with synthetic or other non-sensitive data. Use the installed app for normal accounts work." : "On first launch, import an existing JSON backup if you have one. Otherwise, the installed app starts with an empty accounts file."}</div>
+              <div class="notice neutral">${isBrowserTest ? "Browser testing data is not stored in Documents and has no automatic recovery copies." : "The live JSON file and all automatic recovery copies are in the folder shown here. Keep enough free disk space because backups are never automatically deleted."}</div>
               <div class="notice neutral">Tax calculations currently require Scotland and GBP. For other countries or currencies, manual tax tracking remains available and all other features continue to work. Confirm estimates with HMRC or an accountant.</div>
             </section>
           </div></div>`;
@@ -1104,12 +1120,14 @@
         });
         const exportSettings = document.getElementById("exportSettings");
         if (exportSettings) exportSettings.addEventListener("click", exportWorkbook);
+        const exportJsonBackup = document.getElementById("exportJsonBackup");
+        if (exportJsonBackup) exportJsonBackup.addEventListener("click", exportJsonBackupFile);
         const restoreBackup = document.getElementById("restoreBackup");
         if (restoreBackup) restoreBackup.addEventListener("click", () => document.getElementById("restoreSettingsFile").click());
         const restoreInput = document.getElementById("restoreSettingsFile");
         if (restoreInput) restoreInput.addEventListener("change", event => restoreFromFile(event.target.files[0], restoreInput));
         const openDataFolder = document.getElementById("openDataFolder");
-        if (openDataFolder) openDataFolder.addEventListener("click", async () => {
+        if (openDataFolder && !isBrowserTest) openDataFolder.addEventListener("click", async () => {
           try {
             await window.accountsStorage.openFolder();
           } catch (error) {
@@ -1121,7 +1139,7 @@
           const saved = await saveData();
           if (saved) {
             render();
-            showToast("The accounts file and recovery copy are saved.");
+            showToast(isBrowserTest ? "Browser testing data is saved." : "The accounts file and recovery copy are saved.");
           }
         });
       }
@@ -1262,7 +1280,10 @@
             const parsed = JSON.parse(String(reader.result));
             const candidate = parsed.data || parsed;
             if (!validState(candidate)) throw new Error("This file is not a supported dashboard backup.");
-            if (!confirm("Replace the current desktop records with this backup? A recovery copy of your current data will be kept.")) return;
+            const confirmation = isBrowserTest
+              ? "Replace the current browser testing data with this backup? Export a JSON copy first if you want to keep the current test data."
+              : "Replace the current desktop records with this backup? A recovery copy of your current data will be kept.";
+            if (!confirm(confirmation)) return;
             if (!storageLoadFailed && !await saveData()) throw new Error("The current records could not be safely saved, so the restore was cancelled.");
             if (!Array.isArray(candidate.salary)) candidate.salary = [];
             if (!Array.isArray(candidate.taxes)) candidate.taxes = [];
@@ -1433,6 +1454,16 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast("OpenDocument spreadsheet (.ods) exported.");
       }
+      function exportJsonBackupFile() {
+        const backup = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(backup);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `locum-testing-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Browser testing JSON backup exported.");
+      }
 
       document.querySelectorAll(".nav-button").forEach(button => button.addEventListener("click", () => navTo(button.dataset.view)));
       document.getElementById("quickAddButton").addEventListener("click", () => openEntry(["expenses", "salary", "dividends", "pension", "tax"].includes(currentView) ? currentView : "income"));
@@ -1446,7 +1477,9 @@
           state = await loadData();
         } catch (error) {
           storageLoadFailed = true;
-          saveFailure = `Could not load the local accounts file: ${error.message}`;
+          saveFailure = isBrowserTest
+            ? `Could not load browser testing data: ${error.message}`
+            : `Could not load the local accounts file: ${error.message}`;
           state = structuredClone(initialState);
           updateSaveIndicator();
           showToast(saveFailure + " Existing files were left untouched.", true);
