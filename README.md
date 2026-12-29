@@ -1,4 +1,4 @@
-# Locum Accounts Dashboard
+# Locum
 
 Simple Windows Electron based book keeping software for a limited company locum (or similar, single employee business) operating anywhere in the world, using any currency. 
 
