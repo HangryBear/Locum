@@ -9,6 +9,7 @@ function isValidState(value) {
     value &&
     value.version === 1 &&
     ["income", "expenses", "dividends", "pension"].every(key => Array.isArray(value[key])) &&
+    (!Object.hasOwn(value, "salary") || Array.isArray(value.salary)) &&
     value.settings &&
     typeof value.settings === "object" &&
     !Array.isArray(value.settings)
@@ -21,6 +22,7 @@ function parseBackup(contents) {
   if (!isValidState(state)) {
     throw new Error("This file is not a supported accounts dashboard backup.");
   }
+  if (!Array.isArray(state.salary)) state.salary = [];
   if (!Array.isArray(state.taxes)) state.taxes = [];
   delete state.priorYear;
   return state;
@@ -50,6 +52,7 @@ async function loadState(dataDirectory) {
     if (!isValidState(state)) {
       throw new Error("The saved accounts file has an unexpected format.");
     }
+    if (!Array.isArray(state.salary)) state.salary = [];
     if (!Array.isArray(state.taxes)) state.taxes = [];
     delete state.priorYear;
     return { state, recoveredFromBackup: null };
@@ -89,7 +92,11 @@ async function saveState(dataDirectory, state) {
 
   const dataPath = path.join(dataDirectory, "accounts.json");
   const backupDirectory = path.join(dataDirectory, "Backups");
-  const normalizedState = { ...state, taxes: Array.isArray(state.taxes) ? state.taxes : [] };
+  const normalizedState = {
+    ...state,
+    salary: Array.isArray(state.salary) ? state.salary : [],
+    taxes: Array.isArray(state.taxes) ? state.taxes : []
+  };
   const serialized = `${JSON.stringify(normalizedState, null, 2)}\n`;
   await fs.mkdir(backupDirectory, { recursive: true });
 

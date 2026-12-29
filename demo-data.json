@@ -10,6 +10,10 @@
       "currency": "GBP",
       "country": "Scotland",
       "taxInputs": {
+        "2025-26": {
+          "salary": 15600,
+          "personalPension": 1000
+        },
         "2026-27": {
           "salary": 16500,
           "personalPension": 1200
@@ -28,6 +32,32 @@
       }
     },
     "income": [
+      {
+        "id": "demo-income-2024-001",
+        "date": "2024-08-07",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-001",
+        "amount": 580,
+        "sent": "2024-08-08",
+        "paid": "2024-09-12",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024 sample entry."
+      },
+      {
+        "id": "demo-income-2025-001",
+        "date": "2025-08-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-001",
+        "amount": 620,
+        "sent": "2025-08-06",
+        "paid": "2025-09-11",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025 sample entry."
+      },
       {
         "id": "demo-income-001",
         "date": "2026-08-05",
@@ -96,6 +126,24 @@
     ],
     "expenses": [
       {
+        "id": "demo-expense-2024-001",
+        "date": "2024-09-11",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 210,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024 sample expense."
+      },
+      {
+        "id": "demo-expense-2025-001",
+        "date": "2025-09-14",
+        "description": "Professional cover",
+        "category": "Insurance",
+        "amount": 155,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025 sample expense."
+      },
+      {
         "id": "demo-expense-001",
         "date": "2026-08-18",
         "description": "Accountancy service",
@@ -123,7 +171,39 @@
         "notes": "Synthetic sample expense."
       }
     ],
+    "salary": [
+      {
+        "id": "demo-salary-2024-001",
+        "date": "2024-08-31",
+        "amount": 1200,
+        "notes": "Synthetic 2024 salary payment."
+      },
+      {
+        "id": "demo-salary-2025-001",
+        "date": "2025-08-31",
+        "amount": 1300,
+        "notes": "Synthetic 2025 salary payment."
+      },
+      {
+        "id": "demo-salary-2026-001",
+        "date": "2026-08-31",
+        "amount": 1375,
+        "notes": "Synthetic 2026 salary payment."
+      }
+    ],
     "dividends": [
+      {
+        "id": "demo-dividend-2024-001",
+        "date": "2024-12-31",
+        "amount": 400,
+        "notes": "Synthetic 2024 dividend."
+      },
+      {
+        "id": "demo-dividend-2025-001",
+        "date": "2025-12-15",
+        "amount": 450,
+        "notes": "Synthetic 2025 dividend."
+      },
       {
         "id": "demo-dividend-001",
         "date": "2026-09-30",
@@ -139,6 +219,18 @@
     ],
     "pension": [
       {
+        "id": "demo-pension-2024-001",
+        "date": "2024-10-31",
+        "amount": 250,
+        "notes": "Synthetic 2024 company contribution."
+      },
+      {
+        "id": "demo-pension-2025-001",
+        "date": "2025-10-31",
+        "amount": 275,
+        "notes": "Synthetic 2025 company contribution."
+      },
+      {
         "id": "demo-pension-001",
         "date": "2026-08-31",
         "amount": 300,
@@ -152,6 +244,24 @@
       }
     ],
     "taxes": [
+      {
+        "id": "demo-tax-2024-001",
+        "taxType": "PAYE / National Insurance",
+        "period": "September 2024",
+        "date": "2024-10-19",
+        "amount": 365,
+        "datePaid": "2024-10-17",
+        "notes": "Synthetic 2024 paid tax item."
+      },
+      {
+        "id": "demo-tax-2025-001",
+        "taxType": "PAYE / National Insurance",
+        "period": "September 2025",
+        "date": "2025-10-19",
+        "amount": 390,
+        "datePaid": "2025-10-17",
+        "notes": "Synthetic 2025 paid tax item."
+      },
       {
         "id": "demo-tax-001",
         "taxType": "Corporation Tax",

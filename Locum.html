@@ -258,6 +258,7 @@
           <button class="nav-button" data-view="income"><span class="nav-icon">↗</span><span>Income & invoices</span></button>
           <button class="nav-button" data-view="clients"><span class="nav-icon">♧</span><span>Client summary</span></button>
           <button class="nav-button" data-view="expenses"><span class="nav-icon">↘</span><span>Expenses</span></button>
+          <button class="nav-button" data-view="salary"><span class="nav-icon">▤</span><span>Salary</span></button>
           <button class="nav-button" data-view="dividends"><span class="nav-icon">◎</span><span>Dividends</span></button>
           <button class="nav-button" data-view="pension"><span class="nav-icon">◷</span><span>Pension</span></button>
           <button class="nav-button" data-view="tax"><span class="nav-icon">%</span><span>Tax</span></button>
@@ -282,7 +283,7 @@
     (() => {
       "use strict";
       if (!window.accountsStorage) return;
-      const APP_VERSION = "1.2.0";
+      const APP_VERSION = "1.3.0";
       const CURRENCY_CODES = ["GBP", "EUR", "USD", "CAD", "AUD", "NZD", "CHF", "JPY", "CNY", "INR", "SGD", "HKD", "ZAR", "AED", "SEK", "NOK", "DKK", "PLN", "BRL"];
       const COUNTRY_SUGGESTIONS = ["Scotland", "England", "Wales", "Northern Ireland", "Ireland", "United States", "Canada", "Australia", "New Zealand"];
       const initialState = {
@@ -298,6 +299,7 @@
         },
         income: [],
         expenses: [],
+        salary: [],
         dividends: [],
         pension: [],
         taxes: []
@@ -379,6 +381,7 @@
       function recordsForPeriod(key) { return state[dataKeyForView(key)].filter(item => withinYear(item.date)); }
       function validState(value) {
         return value && value.version === 1 && ["income", "expenses", "dividends", "pension"].every(k => Array.isArray(value[k])) &&
+          (!Object.hasOwn(value, "salary") || Array.isArray(value.salary)) &&
           value.settings && typeof value.settings === "object" && !Array.isArray(value.settings);
       }
       function moveHmrcExpensesToTaxRegister() {
@@ -533,6 +536,7 @@
       function renderOverview() {
         const income = recordsForPeriod("income");
         const expenses = recordsForPeriod("expenses");
+        const salary = recordsForPeriod("salary");
         const dividends = recordsForPeriod("dividends");
         const pension = recordsForPeriod("pension");
         const taxRecords = state.taxes;
@@ -550,6 +554,7 @@
         const spent = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
         const recordedTaxForYear = taxRecords.filter(item => withinYear(item.date, currentYear)).reduce((sum, item) => sum + Number(item.amount || 0), 0);
         const afterExpensesAndTaxes = completedIncome - spent - recordedTaxForYear;
+        const salaryTotal = salary.reduce((sum, item) => sum + Number(item.amount || 0), 0);
         const draw = dividends.reduce((sum, item) => sum + Number(item.amount || 0), 0);
         const pensionTotal = pension.reduce((sum, item) => sum + Number(item.amount || 0), 0);
         const calendarMileage = state.income.filter(item => item.date?.startsWith(String(new Date().getFullYear())) && !isFutureWork(item)).reduce((sum, item) => sum + (Number(item.mileage) || 0), 0);
@@ -584,6 +589,7 @@
             ${metric("Awaiting payment", overviewMoney(outstanding), `${pending.length} completed entries unpaid`, outstanding > 0)}
             ${metric("Future work", overviewMoney(backlogTotal), `${upcoming.length} upcoming diary entries`)}
             ${metric("Expenses logged", overviewMoney(spent), `${expenses.length} entries this accounting year`)}
+            ${metric("Salary paid", overviewMoney(salaryTotal), `${salary.length} entries`)}
             ${metric("Dividends recorded", overviewMoney(draw), `${dividends.length} entries`)}
             ${metric("Pension contributions", overviewMoney(pensionTotal), `${pension.length} entries`)}
             ${metric("Income after expenses & recorded taxes", overviewMoney(afterExpensesAndTaxes), currentYear)}
@@ -871,6 +877,11 @@
           { key: "taxTreatment", label: "Tax treatment", type: "select", options: ["Allowable", "Needs review", "Disallowable"] },
           { key: "notes", label: "Business purpose / receipt note", type: "textarea", full: true }
         ] },
+        salary: { title: "Salary", description: "Maintain a simple record of salary paid.", button: "Add salary", columns: ["Date", "Amount", "Notes"], fields: [
+          { key: "date", label: "Date paid", type: "date", required: true },
+          { key: "amount", label: "Amount", currency: true, type: "number", required: true, min: "0", step: "0.01" },
+          { key: "notes", label: "Notes", type: "textarea", full: true }
+        ] },
         dividends: { title: "Dividends", description: "Maintain a simple record of dividends paid to shareholders.", button: "Add dividend", columns: ["Date", "Amount", "Notes"], fields: [
           { key: "date", label: "Date paid", type: "date", required: true },
           { key: "amount", label: "Amount", currency: true, type: "number", required: true, min: "-100000000", step: "0.01" },
@@ -959,9 +970,9 @@
         const latestText = latestBackup
           ? `Latest recovery copy: ${esc(latestBackup)} · ${desktopStorageInfo.backupCount} saved.`
           : "A recovery copy is created with each saved change.";
-        return `${pageHead("Settings & backups", "Manage your practice details and protect your records.")}
+        return `${pageHead("Settings & backups", "Manage your company details and protect your records.")}
           <div class="settings-grid"><div>
-            <section class="card setting-section"><h2>Practice settings</h2><p class="setting-intro">Set your company details, country, currency and accounting period. These settings are included in JSON backups and spreadsheet exports.</p>
+            <section class="card setting-section"><h2>Company settings</h2><p class="setting-intro">Set your company details, country, currency and accounting period. These settings are included in JSON backups and spreadsheet exports.</p>
               <div class="setting-row"><div><strong>Currency</strong><small>Used for amounts and exports. Changing currency does not convert existing values.</small></div><label class="field"><select class="select" id="currencyInput" aria-label="Currency">${currencyOptions}</select></label></div>
               <div class="setting-row"><div><strong>Country</strong><small>Tax calculations currently require Scotland and GBP.</small></div><label class="field"><input id="countryInput" type="text" list="countrySuggestions" value="${esc(state.settings.country)}" aria-label="Country" autocomplete="country-name"><datalist id="countrySuggestions">${countrySuggestions}</datalist></label></div>
               ${canCalculateTaxEstimates() ? "" : `<div class="notice neutral">${esc(taxCalculationNotice())} Manual tax tracking and all other features continue to work.</div>`}
@@ -1118,7 +1129,7 @@
         editing = { key, id };
         const item = id ? state[dataKeyForView(key)].find(record => record.id === id) : {};
         const info = registerInfo[key];
-        document.getElementById("modalTitle").textContent = `${id ? "Edit" : "Add"} ${key === "income" ? "work entry" : key === "expenses" ? "expense" : key === "dividends" ? "dividend" : key === "tax" ? "tax item" : "pension contribution"}`;
+        document.getElementById("modalTitle").textContent = `${id ? "Edit" : "Add"} ${key === "income" ? "work entry" : key === "expenses" ? "expense" : key === "salary" ? "salary payment" : key === "dividends" ? "dividend" : key === "tax" ? "tax item" : "pension contribution"}`;
         document.getElementById("formFields").innerHTML = info.fields.map(field => {
           const value = item?.[field.key] ?? "";
           const label = field.currency ? `${field.label} (${currencySymbol()})` : field.label;
@@ -1231,7 +1242,7 @@
         closeEntry();
         const saved = await saveData();
         render();
-        if (saved) showToast(`${key === "income" ? "Work entry" : key === "expenses" ? "Expense" : key === "dividends" ? "Dividend" : key === "tax" ? "Tax item" : "Pension contribution"} saved.`);
+        if (saved) showToast(`${key === "income" ? "Work entry" : key === "expenses" ? "Expense" : key === "salary" ? "Salary payment" : key === "dividends" ? "Dividend" : key === "tax" ? "Tax item" : "Pension contribution"} saved.`);
       }
       async function deleteEntry(key, id) {
         const dataKey = dataKeyForView(key);
@@ -1253,6 +1264,7 @@
             if (!validState(candidate)) throw new Error("This file is not a supported dashboard backup.");
             if (!confirm("Replace the current desktop records with this backup? A recovery copy of your current data will be kept.")) return;
             if (!storageLoadFailed && !await saveData()) throw new Error("The current records could not be safely saved, so the restore was cancelled.");
+            if (!Array.isArray(candidate.salary)) candidate.salary = [];
             if (!Array.isArray(candidate.taxes)) candidate.taxes = [];
             delete candidate.priorYear;
             delete candidate.settings.target;
@@ -1383,6 +1395,8 @@
         state.expenses.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => expenseRows.push([[item.date,"Date"],item.description || "",item.category || "",[item.amount,"Number","Currency"],item.taxTreatment || "Needs review",item.notes || ""]));
         const dividendRows = [["Date",amountLabel,"Notes"]];
         state.dividends.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => dividendRows.push([[item.date,"Date"],[item.amount,"Number","Currency"],item.notes || ""]));
+        const salaryRows = [["Date paid",amountLabel,"Notes"]];
+        state.salary.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => salaryRows.push([[item.date,"Date"],[item.amount,"Number","Currency"],item.notes || ""]));
         const pensionRows = [["Date",amountLabel,"Notes"]];
         state.pension.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => pensionRows.push([[item.date,"Date"],[item.amount,"Number","Currency"],item.notes || ""]));
         const taxRows = [["Tax type","Tax period","Payment due date",`Amount due (${currencySymbol()})`,"Date paid","Status","Reference / notes"]];
@@ -1399,7 +1413,7 @@
             <style:style style:name="ce2" style:family="table-cell" style:data-style-name="NDate"/>
             <style:style style:name="ceHeader" style:family="table-cell"><style:text-properties fo:font-weight="bold"/></style:style>
           </office:automatic-styles>
-          <office:body><office:spreadsheet>${odsSheet("Company",companyRows)}${odsSheet("Income",incomeRows)}${odsSheet("Expenses",expenseRows)}${odsSheet("Dividends",dividendRows)}${odsSheet("Pension",pensionRows)}${odsSheet("Tax",taxRows)}</office:spreadsheet></office:body>
+          <office:body><office:spreadsheet>${odsSheet("Company",companyRows)}${odsSheet("Income",incomeRows)}${odsSheet("Expenses",expenseRows)}${odsSheet("Salary",salaryRows)}${odsSheet("Dividends",dividendRows)}${odsSheet("Pension",pensionRows)}${odsSheet("Tax",taxRows)}</office:spreadsheet></office:body>
           </office:document-content>`;
         const manifest = `<?xml version="1.0" encoding="UTF-8"?>
           <manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">
@@ -1421,7 +1435,7 @@
       }
 
       document.querySelectorAll(".nav-button").forEach(button => button.addEventListener("click", () => navTo(button.dataset.view)));
-      document.getElementById("quickAddButton").addEventListener("click", () => openEntry(["expenses", "dividends", "pension", "tax"].includes(currentView) ? currentView : "income"));
+      document.getElementById("quickAddButton").addEventListener("click", () => openEntry(["expenses", "salary", "dividends", "pension", "tax"].includes(currentView) ? currentView : "income"));
       document.getElementById("modalClose").addEventListener("click", closeEntry);
       document.getElementById("cancelEntry").addEventListener("click", closeEntry);
       document.getElementById("modalBackdrop").addEventListener("click", event => { if (event.target.id === "modalBackdrop") closeEntry(); });
@@ -1441,6 +1455,7 @@
         }
         delete state.priorYear;
         delete state.settings.target;
+        if (!Array.isArray(state.salary)) state.salary = [];
         if (typeof state.settings.companyName !== "string") state.settings.companyName = "";
         if (typeof state.settings.companyNumber !== "string") state.settings.companyNumber = state.settings.companyNumber == null ? "" : String(state.settings.companyNumber);
         const currency = String(state.settings.currency || "").toUpperCase();

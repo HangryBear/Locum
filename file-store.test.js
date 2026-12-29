@@ -22,6 +22,7 @@ function sampleState() {
     },
     income: [{ id: "income-1", date: "2026-08-05", amount: 400 }],
     expenses: [],
+    salary: [{ id: "salary-1", date: "2026-08-31", amount: 1500 }],
     dividends: [],
     pension: []
   };
@@ -80,13 +81,28 @@ test("backup parser accepts wrapped and plain dashboard JSON", () => {
   const state = sampleState();
   assert.deepEqual(parseBackup(JSON.stringify({ app: "Locum", data: state })), { ...state, taxes: [] });
   assert.deepEqual(parseBackup(JSON.stringify(state)), { ...state, taxes: [] });
+  const legacy = { ...state };
+  delete legacy.salary;
+  assert.deepEqual(parseBackup(JSON.stringify(legacy)), { ...legacy, salary: [], taxes: [] });
+  assert.equal(isValidState({ ...state, salary: null }), false);
   assert.equal(isValidState({ ...state, income: null }), false);
   assert.throws(() => parseBackup(JSON.stringify({ version: 99 })), /supported accounts dashboard backup/);
+});
+
+test("synthetic demo data covers each register from 2024 through 2026", async () => {
+  const demo = parseBackup(await fs.readFile(path.join(__dirname, "demo-data.json"), "utf8"));
+  for (const key of ["income", "expenses", "salary", "dividends", "pension", "taxes"]) {
+    const years = new Set(demo[key].map(item => item.date.slice(0, 4)));
+    for (const year of ["2024", "2025", "2026"]) {
+      assert.ok(years.has(year), `${key} is missing demo records for ${year}`);
+    }
+  }
 });
 
 test("legacy version-1 JSON keeps existing records when settings fields are absent", async () => {
   await withTempDirectory(async directory => {
     const legacy = sampleState();
+    delete legacy.salary;
     legacy.settings.target = 60000;
     delete legacy.settings.companyName;
     delete legacy.settings.companyNumber;
@@ -110,9 +126,10 @@ test("legacy version-1 JSON keeps existing records when settings fields are abse
     const loaded = (await loadState(directory)).state;
     const recoveryCopy = JSON.parse(await fs.readFile(save.backupPath, "utf8")).data;
 
-    for (const key of ["income", "expenses", "dividends", "pension"]) {
-      assert.deepEqual(loaded[key], legacy[key]);
-      assert.deepEqual(recoveryCopy[key], legacy[key]);
+    for (const key of ["income", "expenses", "salary", "dividends", "pension"]) {
+      const expected = legacy[key] || [];
+      assert.deepEqual(loaded[key], expected);
+      assert.deepEqual(recoveryCopy[key], expected);
     }
     assert.equal(loaded.settings.companyName, "");
     assert.equal(loaded.settings.accountingYearStartMonth, 8);
@@ -125,7 +142,7 @@ test("the app source does not bundle account records", async () => {
   const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
   const initialState = dashboard.match(/^      const initialState = \{([\s\S]*?)^      \};/m);
   assert.ok(initialState);
-  for (const key of ["income", "expenses", "dividends", "pension", "taxes"]) {
+  for (const key of ["income", "expenses", "salary", "dividends", "pension", "taxes"]) {
     assert.match(initialState[1], new RegExp(`${key}: \\[\\]`));
   }
   assert.doesNotMatch(dashboard, /HISTORICAL_IMPORT_GZIP|loadHistoricalImport/);
