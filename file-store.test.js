@@ -26,7 +26,7 @@ function sampleState() {
 }
 
 async function withTempDirectory(run) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "abervision-accounts-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "locum-accounts-"));
   try {
     await run(directory);
   } finally {

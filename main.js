@@ -12,10 +12,10 @@ let pendingWrites = 0;
 let waitingToQuit = false;
 
 function dataDirectory() {
-  if (!app.isPackaged && process.env.NODE_ENV === "test" && process.env.ABERVISION_TEST_DATA_DIR) {
-    return path.resolve(process.env.ABERVISION_TEST_DATA_DIR);
+  if (!app.isPackaged && process.env.NODE_ENV === "test" && process.env.LOCUM_TEST_DATA_DIR) {
+    return path.resolve(process.env.LOCUM_TEST_DATA_DIR);
   }
-  return path.join(app.getPath("documents"), "Abervision Accounts");
+  return path.join(app.getPath("documents"), "Locum");
 }
 
 function assertTrustedFrame(event) {
@@ -114,7 +114,7 @@ app.whenReady().then(async () => {
     if (BrowserWindow.getAllWindows().length === 0) await createWindow();
   });
 }).catch(error => {
-  dialog.showErrorBox("Abervision Accounts could not start", error.message);
+  dialog.showErrorBox("Locum Accounts could not start", error.message);
   app.quit();
 });
 

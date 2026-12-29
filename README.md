@@ -16,7 +16,7 @@ A local accounts dashboard for a limited company locum. It runs as a Windows des
 
 The project source and new builds contain no seeded account records. A fresh installation starts empty unless you choose to import a JSON backup. Company and financial details entered into the app are user data; they are not embedded in the application source.
 
-In the desktop app, the live `accounts.json` file is saved under `Documents\Abervision Accounts`, with timestamped recovery copies in its `Backups` subfolder. Each changed save creates a complete recovery copy; old copies are not automatically deleted. Use **Open data folder** in Settings to access these files.
+In the desktop app, the live `accounts.json` file is saved under `Documents\Locum`, with timestamped recovery copies in its `Backups` subfolder. Each changed save creates a complete recovery copy; old copies are not automatically deleted. Use **Open data folder** in Settings to access these files.
 
 The desktop app does not use a database or upload account files to an app service. If Windows redirects Documents to OneDrive, those files may be synchronized by OneDrive. Do not edit the same synchronized account file from multiple computers at the same time.
 
@@ -39,6 +39,8 @@ Importing a backup into the desktop app does not remove or change the browser's 
 Use **Settings & backups → Download backup (.json)** to save a portable copy, and **Import / restore JSON backup** to restore one. Restoring replaces the current records in the selected storage location. The desktop app creates a recovery copy of the current data before a restore.
 
 Existing version-1 JSON files and recovery copies remain supported. Older files without newer company or accounting-period settings keep their financial records; missing settings receive defaults. The obsolete annual income target is ignored and removed when the dashboard loads or restores a backup. ODS exports are not a data migration or backup format.
+
+When upgrading an existing desktop installation, move the contents of its previous data folder into `Documents\Locum` before launching the updated app. Keep `accounts.json` and the `Backups` folder together.
 
 Every desktop save writes a complete, timestamped JSON recovery copy before replacing the live file. Writes use temporary files and atomic replacement. If the live file cannot be read, the app attempts recovery from the newest valid copy and reports the result. If no valid recovery copy is available, import a known-good JSON backup; the app does not intentionally overwrite an unreadable accounts file before the restore can be saved.
 

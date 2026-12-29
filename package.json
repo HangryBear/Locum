@@ -1,8 +1,8 @@
 {
-  "name": "abervision-limited-accounts",
+  "name": "locum-accounts-dashboard",
   "version": "1.1.7",
   "private": true,
-  "description": "Local desktop accounts dashboard for Abervision Limited",
+  "description": "Local desktop accounts dashboard for locum companies",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -14,8 +14,8 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "uk.co.abervision.accounts",
-    "productName": "Abervision Accounts",
+    "appId": "uk.co.locum.accounts",
+    "productName": "Locum Accounts",
     "directories": {
       "output": "release"
     },
@@ -30,7 +30,7 @@
       "target": [
         "nsis"
       ],
-      "artifactName": "Abervision-Accounts-Setup-${version}.${ext}"
+      "artifactName": "Locum-Accounts-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
