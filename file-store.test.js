@@ -1,0 +1,156 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+const { isValidState, parseBackup, loadState, saveState, storageInfo } = require("./file-store");
+
+function sampleState() {
+  return {
+    version: 1,
+    settings: {
+      currency: "GBP",
+      taxInputs: {},
+      companyName: "Example Company Ltd",
+      companyNumber: "SC123456",
+      accountingYearStartMonth: 8,
+      accountingYearStartDay: 1
+    },
+    income: [{ id: "income-1", date: "2026-08-05", amount: 400 }],
+    expenses: [],
+    dividends: [],
+    pension: []
+  };
+}
+
+async function withTempDirectory(run) {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "abervision-accounts-"));
+  try {
+    await run(directory);
+  } finally {
+    await fs.rm(directory, { recursive: true, force: true });
+  }
+}
+
+test("loadState reports an empty data folder before the first saved state", async () => {
+  await withTempDirectory(async directory => {
+    assert.deepEqual(await loadState(directory), { state: null, recoveredFromBackup: null });
+  });
+});
+
+test("each changed save writes the live file and a complete backup", async () => {
+  await withTempDirectory(async directory => {
+    const first = sampleState();
+    const firstSave = await saveState(directory, first);
+    assert.equal(firstSave.saved, true);
+    assert.deepEqual((await loadState(directory)).state, { ...first, taxes: [] });
+
+    const second = sampleState();
+    second.settings.companyName = "Second Example Ltd";
+    const secondSave = await saveState(directory, second);
+    assert.equal(secondSave.saved, true);
+    assert.notEqual(firstSave.backupPath, secondSave.backupPath);
+    assert.deepEqual((await loadState(directory)).state, { ...second, taxes: [] });
+
+    const info = await storageInfo(directory);
+    assert.equal(info.backupCount, 2);
+    const backups = await Promise.all(
+      (await fs.readdir(info.backupDirectory)).map(async name =>
+        JSON.parse(await fs.readFile(path.join(info.backupDirectory, name), "utf8"))
+      )
+    );
+    assert.deepEqual(backups.map(item => item.data.settings.companyName).sort(), ["Example Company Ltd", "Second Example Ltd"]);
+  });
+});
+
+test("unchanged data does not create a duplicate recovery copy", async () => {
+  await withTempDirectory(async directory => {
+    const state = sampleState();
+    await saveState(directory, state);
+    assert.equal((await saveState(directory, state)).saved, false);
+    assert.equal((await storageInfo(directory)).backupCount, 1);
+  });
+});
+
+test("backup parser accepts wrapped and plain dashboard JSON", () => {
+  const state = sampleState();
+  assert.deepEqual(parseBackup(JSON.stringify({ app: "Locum Accounts Dashboard", data: state })), { ...state, taxes: [] });
+  assert.deepEqual(parseBackup(JSON.stringify(state)), { ...state, taxes: [] });
+  assert.equal(isValidState({ ...state, income: null }), false);
+  assert.throws(() => parseBackup(JSON.stringify({ version: 99 })), /supported accounts dashboard backup/);
+});
+
+test("legacy version-1 JSON keeps existing records when settings fields are absent", async () => {
+  await withTempDirectory(async directory => {
+    const legacy = sampleState();
+    legacy.settings.target = 60000;
+    delete legacy.settings.companyName;
+    delete legacy.settings.companyNumber;
+    delete legacy.settings.accountingYearStartMonth;
+    delete legacy.settings.accountingYearStartDay;
+
+    await fs.writeFile(path.join(directory, "accounts.json"), JSON.stringify(legacy), "utf8");
+    const loadedLegacy = (await loadState(directory)).state;
+    const upgraded = {
+      ...loadedLegacy,
+      settings: {
+        ...loadedLegacy.settings,
+        companyName: "",
+        companyNumber: "",
+        accountingYearStartMonth: 8,
+        accountingYearStartDay: 1
+      }
+    };
+    delete upgraded.settings.target;
+    const save = await saveState(directory, upgraded);
+    const loaded = (await loadState(directory)).state;
+    const recoveryCopy = JSON.parse(await fs.readFile(save.backupPath, "utf8")).data;
+
+    for (const key of ["income", "expenses", "dividends", "pension"]) {
+      assert.deepEqual(loaded[key], legacy[key]);
+      assert.deepEqual(recoveryCopy[key], legacy[key]);
+    }
+    assert.equal(loaded.settings.companyName, "");
+    assert.equal(loaded.settings.accountingYearStartMonth, 8);
+    assert.equal(Object.hasOwn(loaded.settings, "target"), false);
+    assert.equal(save.saved, true);
+  });
+});
+
+test("the app source does not bundle account records", async () => {
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum-Accounts-Dashboard.html"), "utf8");
+  const initialState = dashboard.match(/^      const initialState = \{([\s\S]*?)^      \};/m);
+  assert.ok(initialState);
+  for (const key of ["income", "expenses", "dividends", "pension", "taxes"]) {
+    assert.match(initialState[1], new RegExp(`${key}: \\[\\]`));
+  }
+  assert.doesNotMatch(dashboard, /HISTORICAL_IMPORT_GZIP|loadHistoricalImport/);
+  assert.doesNotMatch(dashboard, /Annual income target|targetInput/);
+});
+
+test("invalid state is not written", async () => {
+  await withTempDirectory(async directory => {
+    await assert.rejects(saveState(directory, { version: 1 }), /failed validation/);
+    assert.equal((await loadState(directory)).state, null);
+    assert.equal((await storageInfo(directory)).backupCount, 0);
+  });
+});
+
+test("a corrupt live file is recovered from the newest valid snapshot", async () => {
+  await withTempDirectory(async directory => {
+    const state = sampleState();
+    const saved = await saveState(directory, state);
+    await fs.writeFile(saved.dataPath, "{not valid json", "utf8");
+
+    const recovered = await loadState(directory);
+    assert.deepEqual(recovered.state, { ...state, taxes: [] });
+    assert.ok(recovered.recoveredFromBackup);
+
+    const repaired = await saveState(directory, recovered.state);
+    assert.equal(repaired.saved, true);
+    assert.deepEqual((await loadState(directory)).state, { ...state, taxes: [] });
+    assert.ok((await fs.readdir(path.join(directory, "Backups"))).some(name => name.endsWith(".txt")));
+  });
+});

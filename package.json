@@ -1,0 +1,40 @@
+{
+  "name": "abervision-limited-accounts",
+  "version": "1.1.7",
+  "private": true,
+  "description": "Local desktop accounts dashboard for Abervision Limited",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "package:win": "electron-builder --win nsis --config.directories.output=dist"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "uk.co.abervision.accounts",
+    "productName": "Abervision Accounts",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "Locum-Accounts-Dashboard.html",
+      "main.js",
+      "preload.js",
+      "file-store.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Abervision-Accounts-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
