@@ -858,7 +858,7 @@
         return `<span class="client-chip ${clientColorClass(client)}">${esc(client || "Client not entered")}</span>`;
       }
       const registerInfo = {
-        income: { title: "Income & invoices", description: "Track work completed, invoice dates and payments received.", button: "Add work entry", columns: ["Date worked", "Client / location", "Return miles", "Invoice #", "Amount", "Sent", "Paid", "Status"], fields: [
+        income: { title: "Income & invoices", description: "Use this page as a work diary to record upcoming bookings and completed work, then track invoice dates and payments received.", button: "Add work entry", columns: ["Date worked", "Client / location", "Return miles", "Invoice #", "Amount", "Sent", "Paid", "Status"], fields: [
           { key: "date", label: "Date worked", type: "date", required: true },
           { key: "client", label: "Client / location", required: true },
           { key: "invoice", label: "Invoice number" },
