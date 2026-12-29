@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
+const vm = require("node:vm");
 const test = require("node:test");
 const { isValidState, parseBackup, loadState, saveState, storageInfo } = require("./file-store");
 
@@ -12,6 +13,7 @@ function sampleState() {
     version: 1,
     settings: {
       currency: "GBP",
+      country: "Scotland",
       taxInputs: {},
       companyName: "Example Company Ltd",
       companyNumber: "SC123456",
@@ -120,7 +122,7 @@ test("legacy version-1 JSON keeps existing records when settings fields are abse
 });
 
 test("the app source does not bundle account records", async () => {
-  const dashboard = await fs.readFile(path.join(__dirname, "Locum-Accounts-Dashboard.html"), "utf8");
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
   const initialState = dashboard.match(/^      const initialState = \{([\s\S]*?)^      \};/m);
   assert.ok(initialState);
   for (const key of ["income", "expenses", "dividends", "pension", "taxes"]) {
@@ -131,10 +133,49 @@ test("the app source does not bundle account records", async () => {
 });
 
 test("the dashboard is unavailable outside Electron and has no browser storage fallback", async () => {
-  const dashboard = await fs.readFile(path.join(__dirname, "Locum-Accounts-Dashboard.html"), "utf8");
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
   assert.match(dashboard, /if \(!window\.accountsStorage\) return;/);
   assert.match(dashboard, /Install Locum Accounts for Windows/);
   assert.doesNotMatch(dashboard, /\blocalStorage\b/);
+});
+
+test("currency formatting and tax estimates follow the saved settings", async () => {
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  const helperNames = ["currencySymbol", "money", "isScottishCountry", "canCalculateTaxEstimates"];
+  const helperDeclarations = helperNames.map(name => {
+    const start = dashboard.indexOf(`function ${name}(`);
+    assert.notEqual(start, -1, `Missing ${name} helper`);
+    const openingBrace = dashboard.indexOf("{", start);
+    let depth = 0;
+    for (let index = openingBrace; index < dashboard.length; index++) {
+      if (dashboard[index] === "{") depth++;
+      if (dashboard[index] === "}" && --depth === 0) {
+        return dashboard.slice(start, index + 1);
+      }
+    }
+    assert.fail(`Unclosed ${name} helper`);
+  });
+
+  const helpers = vm.runInNewContext(`
+    let state = { settings: { currency: "GBP", country: "Scotland" } };
+    ${helperDeclarations.join("\n")}
+    ({
+      canCalculateTaxEstimates,
+      currencySymbol,
+      money,
+      setSettings(settings) { state.settings = settings; }
+    })
+  `);
+  assert.equal(helpers.canCalculateTaxEstimates(), true);
+  assert.match(helpers.money(1234.5), /£/);
+
+  helpers.setSettings({ currency: "GBP", country: "England" });
+  assert.equal(helpers.canCalculateTaxEstimates(), false);
+
+  helpers.setSettings({ currency: "EUR", country: "Scotland" });
+  assert.equal(helpers.canCalculateTaxEstimates(), false);
+  assert.equal(helpers.currencySymbol(), "€");
+  assert.match(helpers.money(1234.5), /€/);
 });
 
 test("invalid state is not written", async () => {

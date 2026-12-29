@@ -99,12 +99,12 @@ async function createWindow() {
     return { action: "deny" };
   });
   mainWindow.webContents.on("will-navigate", (event, url) => {
-    const dashboardUrl = pathToFileURL(path.join(__dirname, "Locum-Accounts-Dashboard.html")).href;
+    const dashboardUrl = pathToFileURL(path.join(__dirname, "Locum.html")).href;
     if (url !== dashboardUrl) {
       event.preventDefault();
     }
   });
-  await mainWindow.loadFile(path.join(__dirname, "Locum-Accounts-Dashboard.html"));
+  await mainWindow.loadFile(path.join(__dirname, "Locum.html"));
 }
 
 app.whenReady().then(async () => {

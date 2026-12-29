@@ -1,6 +1,6 @@
 {
   "name": "locum-accounts-dashboard",
-  "version": "1.1.8",
+  "version": "1.2.0",
   "private": true,
   "description": "Local desktop accounts dashboard for locum companies",
   "main": "main.js",
@@ -20,7 +20,7 @@
       "output": "release"
     },
     "files": [
-      "Locum-Accounts-Dashboard.html",
+      "Locum.html",
       "main.js",
       "preload.js",
       "file-store.js",

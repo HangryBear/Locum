@@ -7,7 +7,9 @@ A local accounts dashboard for a limited company locum. It runs exclusively as a
 - Record income, invoices, expenses, dividends, pension contributions, and tax payments.
 - Review records and totals by the configurable accounting year.
 - Enter a paid date for an invoice and apply that date to other income entries with the same invoice number.
-- Set the company name, company number, and accounting-year start date in Settings. Company details are included in JSON backups and ODS exports.
+- Set the company name, company number, accounting-year start date, country, and currency in Settings. These settings are included in JSON backups and ODS exports.
+- Choose a display currency (default GBP). Currency formatting is used throughout the app and in spreadsheet exports; changing it does not convert existing amounts.
+- Tax estimates currently require a Scottish business and GBP. Choosing another country or currency disables tax calculations; manual tax tracking and all other features continue to work.
 - Export registers to an OpenDocument Spreadsheet (`.ods`) for easy sharing with your accountant or manual cross-checking of figures. ODS files are reports only; they cannot be imported.
 - Track driving mileage to help record mileage expenses or simply monitor car usage. Routes are checked manually; the app does not retrieve or calculate them automatically.
 - Import and restore JSON backups, with automatic recovery copies for desktop data.
@@ -22,7 +24,7 @@ The desktop app does not use a database or upload account files to an app servic
 
 Google Maps opens in an external browser only when you request a route. Do not enter confidential information into external services unless you are comfortable with their own privacy policies.
 
-Opening the HTML file directly does not load the dashboard; it displays a message directing the user to install the Windows app.
+Opening `Locum.html` directly does not load the dashboard; it displays a message directing the user to install the Windows app.
 
 ## First use on Windows
 
@@ -50,6 +52,12 @@ Recovery copies are retained indefinitely. Check free disk space periodically an
 
 In **Settings & backups**, enter the company name and number and set the month and day on which the accounting year starts. The selected accounting period controls the records included in period views. These company details and the period settings are saved with the JSON data and included in the ODS Company sheet. ODS exports are designed to make it easy to share registers with your accountant or manually cross-check the dashboard figures; they do not update the app's data.
 
+### Currency and country
+
+Choose a currency and enter the business country in Settings. The defaults are GBP (£) and Scotland. Currency formatting is applied to monetary figures and ODS exports, and the selected currency and country are saved in the JSON data and ODS Company sheet. Changing currency changes the displayed/exported currency label only; it does not convert stored amounts.
+
+Tax calculations currently require a Scottish business using GBP. Choosing another country or currency disables personal and company tax estimates, with an explanation in the Tax workspace. The manual tax register and all non-tax features remain available.
+
 ### Income and invoices
 
 Record work dates, amounts, client details, and invoice numbers in the income register. When a paid date is entered for an invoice, it is applied to income entries carrying the same invoice number, rather than requiring the same date to be entered on each matching row.
@@ -75,11 +83,11 @@ npm run package:win
 
 New builds start without bundled account records. Existing installers in `release` predate the data-removal change and are not modified by source updates; rebuild an installer before distributing a new version. Build output, dependencies, and local account files should not be committed to the repository.
 
-The displayed app version is defined in `Locum-Accounts-Dashboard.html`; the npm version is in `package.json` and `package-lock.json`. Update the relevant version values together when preparing a release.
+The displayed app version is defined in `Locum.html`; the npm version is in `package.json` and `package-lock.json`. Update the relevant version values together when preparing a release.
 
 ## Project files
 
-- `Locum-Accounts-Dashboard.html` — dashboard interface loaded inside the Electron application.
+- `Locum.html` — dashboard interface loaded inside the Electron application.
 - `main.js` — Electron window, desktop storage location, and application handlers.
 - `preload.js` — restricted bridge between the dashboard and Electron.
 - `file-store.js` — JSON validation, persistence, and recovery-copy handling.
