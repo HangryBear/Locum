@@ -8,8 +8,8 @@ A local accounts dashboard for a limited company locum. It runs exclusively as a
 - Review records and totals by the configurable accounting year.
 - Enter a paid date for an invoice and apply that date to other income entries with the same invoice number.
 - Set the company name, company number, and accounting-year start date in Settings. Company details are included in JSON backups and ODS exports.
-- Export registers to an OpenDocument Spreadsheet (`.ods`) from Settings & backups. ODS files are reports only; they cannot be imported.
-- Keep client work mileage using manually checked driving routes. The app opens Google Maps when requested; it does not retrieve or calculate routes automatically.
+- Export registers to an OpenDocument Spreadsheet (`.ods`) for easy sharing with your accountant or manual cross-checking of figures. ODS files are reports only; they cannot be imported.
+- Track driving mileage to help record mileage expenses or simply monitor car usage. Routes are checked manually; the app does not retrieve or calculate them automatically.
 - Import and restore JSON backups, with automatic recovery copies for desktop data.
 
 ## Privacy and where data is stored
@@ -48,7 +48,7 @@ Recovery copies are retained indefinitely. Check free disk space periodically an
 
 ### Company and accounting period
 
-In **Settings & backups**, enter the company name and number and set the month and day on which the accounting year starts. The selected accounting period controls the records included in period views. These company details and the period settings are saved with the JSON data and included in the ODS Company sheet.
+In **Settings & backups**, enter the company name and number and set the month and day on which the accounting year starts. The selected accounting period controls the records included in period views. These company details and the period settings are saved with the JSON data and included in the ODS Company sheet. ODS exports are designed to make it easy to share registers with your accountant or manually cross-check the dashboard figures; they do not update the app's data.
 
 ### Income and invoices
 
@@ -56,7 +56,7 @@ Record work dates, amounts, client details, and invoice numbers in the income re
 
 ### Client mileage
 
-Enter the home address in Settings. For each client, enter the place-of-work address and use **Open driving route in Google Maps** to check the route. Enter the one-way mileage displayed by Maps. The dashboard stores and reports the return distance, remembers routes by exact client name, and applies a saved route to matching existing and future work entries. Client mileage is included in the income export.
+Enter the home address in Settings. For each client, enter the place-of-work address and use **Open driving route in Google Maps** to check the route. Enter the one-way mileage displayed by Maps. The dashboard stores and reports the return distance, remembers routes by exact client name, and applies a saved route to matching existing and future work entries. Use the mileage records to support mileage-expense records where appropriate, or simply to track how much you drive for work. Client mileage is included in the income export.
 
 Route distances are entered by the user; the dashboard does not fetch route data or estimate mileage automatically.
 
