@@ -120,7 +120,7 @@ async function saveState(dataDirectory, state) {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
   const backupPath = path.join(backupDirectory, `accounts-${timestamp}-${crypto.randomUUID()}.json`);
   const backupPayload = JSON.stringify({
-    app: "Locum Accounts Dashboard",
+    app: "Locum",
     exportedAt: new Date().toISOString(),
     data: normalizedState
   }, null, 2) + "\n";

@@ -1,5 +1,5 @@
 {
-  "name": "locum-accounts-dashboard",
+  "name": "locum-dashboard",
   "version": "1.2.0",
   "private": true,
   "description": "Local desktop accounts dashboard for locum companies",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "uk.co.locum.accounts",
-    "productName": "Locum Accounts",
+    "productName": "Locum",
     "directories": {
       "output": "release"
     },
@@ -30,7 +30,7 @@
       "target": [
         "nsis"
       ],
-      "artifactName": "Locum-Accounts-Setup-${version}.${ext}"
+      "artifactName": "Locum-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,

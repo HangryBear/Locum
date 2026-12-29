@@ -1,0 +1,184 @@
+{
+  "app": "Locum",
+  "exportedAt": "2026-12-29T00:00:00.000Z",
+  "data": {
+    "version": 1,
+    "hmrcExpenseMigrationVersion": 1,
+    "historicalExpenseTaxTreatmentVersion": 1,
+    "expenseCategoryMigrationVersion": 2,
+    "settings": {
+      "currency": "GBP",
+      "country": "Scotland",
+      "taxInputs": {
+        "2026-27": {
+          "salary": 16500,
+          "personalPension": 1200
+        }
+      },
+      "companyName": "Example Locum Company Ltd",
+      "companyNumber": "DEMO-000001",
+      "accountingYearStartMonth": 8,
+      "accountingYearStartDay": 1,
+      "homeAddress": "Demo Origin, Example City",
+      "clientRoutes": {
+        "fictional health centre": {
+          "workplaceAddress": "Fictional Health Centre, Example City",
+          "oneWayMiles": 12.5
+        }
+      }
+    },
+    "income": [
+      {
+        "id": "demo-income-001",
+        "date": "2026-08-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-001",
+        "amount": 640,
+        "sent": "2026-08-06",
+        "paid": "2026-09-15",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic sample entry."
+      },
+      {
+        "id": "demo-income-002",
+        "date": "2026-08-12",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-001",
+        "amount": 720,
+        "sent": "2026-08-13",
+        "paid": "2026-09-15",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Same synthetic invoice as demo-income-001."
+      },
+      {
+        "id": "demo-income-003",
+        "date": "2026-09-03",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-002",
+        "amount": 880,
+        "sent": "2026-09-04",
+        "paid": "",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic unpaid invoice for status testing."
+      },
+      {
+        "id": "demo-income-004",
+        "date": "2026-10-21",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-003",
+        "amount": 560,
+        "sent": "2026-10-22",
+        "paid": "2026-11-12",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic sample entry."
+      },
+      {
+        "id": "demo-income-005",
+        "date": "2026-12-08",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-004",
+        "amount": 960,
+        "sent": "2026-12-09",
+        "paid": "",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic recent unpaid invoice."
+      }
+    ],
+    "expenses": [
+      {
+        "id": "demo-expense-001",
+        "date": "2026-08-18",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 240,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic sample expense."
+      },
+      {
+        "id": "demo-expense-002",
+        "date": "2026-09-07",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 78.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic sample expense."
+      },
+      {
+        "id": "demo-expense-003",
+        "date": "2026-11-03",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 32,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic sample expense."
+      }
+    ],
+    "dividends": [
+      {
+        "id": "demo-dividend-001",
+        "date": "2026-09-30",
+        "amount": 500,
+        "notes": "Synthetic sample dividend."
+      },
+      {
+        "id": "demo-dividend-002",
+        "date": "2026-12-15",
+        "amount": 350,
+        "notes": "Synthetic sample dividend."
+      }
+    ],
+    "pension": [
+      {
+        "id": "demo-pension-001",
+        "date": "2026-08-31",
+        "amount": 300,
+        "notes": "Synthetic company contribution."
+      },
+      {
+        "id": "demo-pension-002",
+        "date": "2026-11-30",
+        "amount": 300,
+        "notes": "Synthetic company contribution."
+      }
+    ],
+    "taxes": [
+      {
+        "id": "demo-tax-001",
+        "taxType": "Corporation Tax",
+        "period": "2025-26",
+        "date": "2027-03-01",
+        "amount": 1250,
+        "datePaid": "",
+        "notes": "Synthetic future tax item."
+      },
+      {
+        "id": "demo-tax-002",
+        "taxType": "PAYE / National Insurance",
+        "period": "November 2026",
+        "date": "2026-12-19",
+        "amount": 410,
+        "datePaid": "",
+        "notes": "Synthetic unpaid tax item."
+      },
+      {
+        "id": "demo-tax-003",
+        "taxType": "Self Assessment",
+        "period": "2024-25",
+        "date": "2026-01-31",
+        "amount": 290,
+        "datePaid": "2026-01-29",
+        "notes": "Synthetic paid tax item."
+      }
+    ]
+  }
+}

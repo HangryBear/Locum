@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f4">
-  <title>Locum accounts</title>
+  <title>Locum</title>
   <script>if (window.accountsStorage) document.documentElement.classList.add("electron-app");</script>
   <style>
     :root {
@@ -237,8 +237,8 @@
 </head>
 <body>
   <section id="electronRequired" role="alert">
-    <h1>Install Locum Accounts for Windows</h1>
-    <p>This dashboard only runs in the installed Windows application. Download and install the Windows installer, then launch Locum Accounts from the Start menu. Opening this HTML file directly is not supported.</p>
+    <h1>Install Locum for Windows</h1>
+    <p>This dashboard only runs in the installed Windows application. Download and install the Windows installer, then launch Locum from the Start menu. Opening this HTML file directly is not supported.</p>
   </section>
   <div class="app">
     <div class="shell layout">
@@ -1414,7 +1414,7 @@
         const url = URL.createObjectURL(spreadsheet);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `locum-accounts-${new Date().toISOString().slice(0,10)}.ods`;
+        link.download = `locum-${new Date().toISOString().slice(0,10)}.ods`;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast("OpenDocument spreadsheet (.ods) exported.");

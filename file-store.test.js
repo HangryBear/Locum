@@ -28,7 +28,7 @@ function sampleState() {
 }
 
 async function withTempDirectory(run) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "locum-accounts-"));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "locum-"));
   try {
     await run(directory);
   } finally {
@@ -78,7 +78,7 @@ test("unchanged data does not create a duplicate recovery copy", async () => {
 
 test("backup parser accepts wrapped and plain dashboard JSON", () => {
   const state = sampleState();
-  assert.deepEqual(parseBackup(JSON.stringify({ app: "Locum Accounts Dashboard", data: state })), { ...state, taxes: [] });
+  assert.deepEqual(parseBackup(JSON.stringify({ app: "Locum", data: state })), { ...state, taxes: [] });
   assert.deepEqual(parseBackup(JSON.stringify(state)), { ...state, taxes: [] });
   assert.equal(isValidState({ ...state, income: null }), false);
   assert.throws(() => parseBackup(JSON.stringify({ version: 99 })), /supported accounts dashboard backup/);
@@ -135,7 +135,7 @@ test("the app source does not bundle account records", async () => {
 test("the dashboard is unavailable outside Electron and has no browser storage fallback", async () => {
   const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
   assert.match(dashboard, /if \(!window\.accountsStorage\) return;/);
-  assert.match(dashboard, /Install Locum Accounts for Windows/);
+  assert.match(dashboard, /Install Locum for Windows/);
   assert.doesNotMatch(dashboard, /\blocalStorage\b/);
 });
 

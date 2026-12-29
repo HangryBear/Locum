@@ -114,7 +114,7 @@ app.whenReady().then(async () => {
     if (BrowserWindow.getAllWindows().length === 0) await createWindow();
   });
 }).catch(error => {
-  dialog.showErrorBox("Locum Accounts could not start", error.message);
+  dialog.showErrorBox("Locum could not start", error.message);
   app.quit();
 });
 
