@@ -1,15 +1,16 @@
 # Locum
 
-Simple Windows Electron based book keeping software for a limited company locum (or similar, single employee business) operating anywhere in the world, using any currency. 
+Simple Windows Electron-based bookkeeping software built for limited company locums and single-employee businesses operating anywhere in the world, in any currency.
 
 ## Features
 
-- Record upcoming work, client list, income, invoices & payment status, expenses, salary, dividends, pension contributions, and tax payments based on a customisable accounting year.
-- Compare year on year performance and see various statistics at a glance.
-- Track mileage.
-- Clear UI and data entry checks to avoid mistakes.
-- Tax estimates currently require a Scottish business and GBP. Choosing another country or currency disables tax calculations; manual tax tracking and all other features continue to work.
-- Strong emphasis on backup, import and export options.
+* **Complete Financial Tracking:** Log upcoming work, clients, income, invoices (with payment status), expenses, salary, dividends, pension contributions, and tax payments around a customisable accounting year.
+* **Insights & Analytics:** Compare year-on-year performance and view key business statistics at a glance.
+* **Mileage Tracking:** Built-in logging for business travel.
+* **Error Prevention:** Clean, intuitive UI paired with data-entry validation to prevent costly mistakes.
+* **Data Ownership:** Robust backup, import, and export options to keep your records safe and portable.
+* **Flexible Tax Support:** Automated tax estimates are currently supported for Scottish businesses operating in GBP. Selecting another region or currency disables automated estimates, while manual tax tracking and all other features remain fully functional.
+
 
 ## First use on Windows
 
