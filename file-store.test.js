@@ -130,6 +130,13 @@ test("the app source does not bundle account records", async () => {
   assert.doesNotMatch(dashboard, /Annual income target|targetInput/);
 });
 
+test("the dashboard is unavailable outside Electron and has no browser storage fallback", async () => {
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum-Accounts-Dashboard.html"), "utf8");
+  assert.match(dashboard, /if \(!window\.accountsStorage\) return;/);
+  assert.match(dashboard, /Install Locum Accounts for Windows/);
+  assert.doesNotMatch(dashboard, /\blocalStorage\b/);
+});
+
 test("invalid state is not written", async () => {
   await withTempDirectory(async directory => {
     await assert.rejects(saveState(directory, { version: 1 }), /failed validation/);

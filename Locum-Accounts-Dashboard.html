@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f4">
   <title>Locum accounts</title>
+  <script>if (window.accountsStorage) document.documentElement.classList.add("electron-app");</script>
   <style>
     :root {
       color-scheme: light;
@@ -27,6 +28,12 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 14px; }
+    #electronRequired { display: none; }
+    html:not(.electron-app) body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    html:not(.electron-app) body > :not(#electronRequired) { display: none !important; }
+    html:not(.electron-app) #electronRequired { display: block; width: min(560px, 100%); padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    html:not(.electron-app) #electronRequired h1 { margin: 0 0 12px; font-size: 22px; }
+    html:not(.electron-app) #electronRequired p { margin: 0; color: var(--muted); line-height: 1.6; }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .app { min-height: 100vh; }
@@ -229,6 +236,10 @@
   </style>
 </head>
 <body>
+  <section id="electronRequired" role="alert">
+    <h1>Install Locum Accounts for Windows</h1>
+    <p>This dashboard only runs in the installed Windows application. Download and install the Windows installer, then launch Locum Accounts from the Start menu. Opening this HTML file directly is not supported.</p>
+  </section>
   <div class="app">
     <div class="shell layout">
       <aside class="sidebar">
@@ -252,7 +263,7 @@
           <button class="nav-button" data-view="tax"><span class="nav-icon">£</span><span>Tax</span></button>
           <button class="nav-button" data-view="settings"><span class="nav-icon">⚙</span><span>Settings & backups</span></button>
         </nav>
-        <p class="sidebar-note" id="storageNote">Your records are stored in this browser on this device. They are not sent to a server or synced to another device.</p>
+        <p class="sidebar-note">Your records are saved locally in Documents\Locum.</p>
       </aside>
       <main id="mainContent"></main>
     </div>
@@ -266,14 +277,12 @@
       </form>
     </section>
   </div>
-  <input class="file-input" id="restoreFile" type="file" accept=".json,application/json">
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     (() => {
       "use strict";
-      const DATA_KEY = "locum-accounts-dashboard-v1";
-      const BACKUP_KEY = "locum-accounts-dashboard-backups-v1";
-      const APP_VERSION = "1.1.7";
+      if (!window.accountsStorage) return;
+      const APP_VERSION = "1.1.8";
       const initialState = {
         version: 1,
         settings: {
@@ -409,47 +418,20 @@
         }
       }
       async function loadData() {
-        if (window.accountsStorage) {
-          const result = await window.accountsStorage.load();
-          desktopStorageInfo = result.info;
-          if (result.state) {
-            if (result.recoveredFromBackup) {
-              showToast(`The main accounts file was unreadable. Recovered from ${result.recoveredFromBackup}; the file will be repaired after initialization.`, true);
-            } else {
-              lastSavedState = JSON.stringify(result.state);
-            }
-            document.getElementById("storageNote").textContent = "Saved to Documents with a full recovery copy after every change.";
-            return result.state;
+        const result = await window.accountsStorage.load();
+        desktopStorageInfo = result.info;
+        if (result.state) {
+          if (result.recoveredFromBackup) {
+            showToast(`The main accounts file was unreadable. Recovered from ${result.recoveredFromBackup}; the file will be repaired after initialization.`, true);
+          } else {
+            lastSavedState = JSON.stringify(result.state);
           }
-          if (window.confirm("No desktop data file exists yet. Import the JSON backup exported from the browser dashboard?")) {
-            const imported = await window.accountsStorage.importBackup();
-            if (imported) {
-              document.getElementById("storageNote").textContent = "Saved to Documents with a full recovery copy after every change.";
-              return imported;
-            }
-            showToast("No backup was selected. The dashboard will start empty; you can import a backup later from Settings.", true);
-          }
-          document.getElementById("storageNote").textContent = "Saved to Documents with a full recovery copy after every change.";
-          return structuredClone(initialState);
+          return result.state;
         }
-        try {
-          const saved = localStorage.getItem(DATA_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (!validState(parsed)) throw new Error("The saved accounts data has an unexpected format.");
-            return parsed;
-          }
-        } catch (error) {
-          saveFailure = error.message || "Browser storage is unavailable.";
-          try {
-            const backups = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
-            if (backups.length && validState(backups[0].data)) {
-              showToast("The latest saved data could not be read. A recovery copy has been loaded.", true);
-              return backups[0].data;
-            }
-          } catch (backupError) {
-            saveFailure += " Recovery copy could not be read: " + backupError.message;
-          }
+        if (window.confirm("No desktop accounts file exists yet. Import a JSON backup now?")) {
+          const imported = await window.accountsStorage.importBackup();
+          if (imported) return imported;
+          showToast("No backup was selected. The dashboard will start empty; you can import a backup later from Settings.", true);
         }
         return structuredClone(initialState);
       }
@@ -457,10 +439,8 @@
         const indicator = document.getElementById("saveIndicator");
         const text = document.getElementById("saveText");
         indicator.classList.toggle("error", Boolean(saveFailure));
-        text.textContent = saveFailure ? "Save or backup failed" : isSaving ? "Saving data and backup…" : window.accountsStorage ? "Saved to local files" : "Saved on this device";
-        indicator.title = saveFailure || (window.accountsStorage
-          ? "Each saved change is written to the local accounts file and a separate recovery copy."
-          : "Changes are saved automatically in this browser.");
+        text.textContent = saveFailure ? "Save or backup failed" : isSaving ? "Saving data and backup…" : "Saved to local files";
+        indicator.title = saveFailure || "Each saved change is written to the local accounts file and a separate recovery copy.";
       }
       async function saveData() {
         if (storageLoadFailed) {
@@ -468,35 +448,22 @@
           return false;
         }
         const serialized = JSON.stringify(state);
-        if (window.accountsStorage && serialized === lastSavedState) return true;
+        if (serialized === lastSavedState) return true;
         isSaving = true;
         updateSaveIndicator();
         try {
-          if (window.accountsStorage) {
-            const result = await window.accountsStorage.save(JSON.parse(serialized));
-            desktopStorageInfo = result.info;
-            lastSavedState = serialized;
-          } else {
-            const previous = localStorage.getItem(DATA_KEY);
-            if (previous && previous !== serialized) {
-              let backups = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
-              if (!Array.isArray(backups)) backups = [];
-              backups.unshift({ savedAt: new Date().toISOString(), data: JSON.parse(previous) });
-              localStorage.setItem(BACKUP_KEY, JSON.stringify(backups.slice(0, 20)));
-            }
-            localStorage.setItem(DATA_KEY, serialized);
-          }
+          const result = await window.accountsStorage.save(JSON.parse(serialized));
+          desktopStorageInfo = result.info;
+          lastSavedState = serialized;
           saveFailure = "";
           isSaving = false;
           updateSaveIndicator();
           return true;
         } catch (error) {
-          saveFailure = window.accountsStorage
-            ? `Could not save both the accounts file and recovery copy: ${error.message}`
-            : "Could not save to this browser: " + error.message;
+          saveFailure = `Could not save both the accounts file and recovery copy: ${error.message}`;
           isSaving = false;
           updateSaveIndicator();
-          showToast(saveFailure + (window.accountsStorage ? " The change remains unsaved." : " Download a backup to protect your latest changes."), true);
+          showToast(saveFailure + " The change remains unsaved.", true);
           return false;
         }
       }
@@ -927,7 +894,7 @@
               <div class="tool-filters">${key === "income" ? `<input class="search" id="invoiceFilterInput" type="search" placeholder="Invoice number…" value="${esc(invoiceNumberFilter)}" aria-label="Filter by invoice number"><select class="select" id="incomeFilter" aria-label="Payment status"><option value="all" ${incomeFilter === "all" ? "selected" : ""}>All payments</option><option value="open" ${incomeFilter === "open" ? "selected" : ""}>Unpaid</option><option value="paid" ${incomeFilter === "paid" ? "selected" : ""}>Paid</option></select>` : ""}
              </div></div>
             <div class="table-wrap"><table><thead><tr>${cols}</tr></thead><tbody>${tableRows || `<tr><td class="empty" colspan="${colspan}">No entries match. Add an entry to get started.</td></tr>`}</tbody></table></div>
-          </section><p class="footer-note">${window.accountsStorage ? "Changes are saved to the local accounts file with a full recovery copy after every edit." : "Changes are saved automatically in this browser. Keep a separate backup for protection or when moving to another device."}</p>`;
+          </section><p class="footer-note">Changes are saved to the local accounts file with a full recovery copy after every edit.</p>`;
       }
       function renderClientSummary() {
         const work = recordsForPeriod("income").filter(item => !isFutureWork(item));
@@ -955,19 +922,16 @@
           </section>`;
       }
       function renderSettings() {
-        const desktop = Boolean(window.accountsStorage);
         const monthOptions = Array.from({ length: 12 }, (_, index) => {
           const month = index + 1;
           const name = new Intl.DateTimeFormat("en-GB", { month: "long" }).format(new Date(2001, index, 1));
           return `<option value="${month}" ${Number(state.settings.accountingYearStartMonth) === month ? "selected" : ""}>${name}</option>`;
         }).join("");
         const accountingPeriod = yearBounds();
-        const savedBackups = desktop ? [] : readBackups();
         const latestBackup = desktopStorageInfo?.latestBackup;
-        const latest = desktop ? null : savedBackups[0];
-        const latestText = desktop
-          ? (latestBackup ? `Latest recovery copy: ${esc(latestBackup)} · ${desktopStorageInfo.backupCount} saved.` : "A recovery copy is created with each saved change.")
-          : (latest ? `Latest recovery copy: ${new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(latest.savedAt))}.` : "A recovery copy is created automatically after your first saved change.");
+        const latestText = latestBackup
+          ? `Latest recovery copy: ${esc(latestBackup)} · ${desktopStorageInfo.backupCount} saved.`
+          : "A recovery copy is created with each saved change.";
         return `${pageHead("Settings & backups", "Manage your practice details and protect your records.")}
           <div class="settings-grid"><div>
             <section class="card setting-section"><h2>Practice settings</h2><p class="setting-intro">Set your company details and accounting period. These settings are included in JSON backups and spreadsheet exports.</p>
@@ -976,9 +940,9 @@
               <div class="setting-row"><div><strong>Accounting year starts</strong><small>${currentYear}: ${dateText(accountingPeriod[0])} to ${dateText(accountingPeriod[1])}</small></div><div style="display:flex;gap:8px;align-items:center"><select class="select" id="accountingStartMonth" aria-label="Accounting year start month">${monthOptions}</select><input id="accountingStartDay" type="number" min="1" max="${new Date(2001, Number(state.settings.accountingYearStartMonth), 0).getDate()}" value="${Number(state.settings.accountingYearStartDay)}" aria-label="Accounting year start day"></div></div>
               <div class="setting-row"><div><strong>Home address</strong><small>Used as the route origin when looking up work mileage.</small></div><label class="field"><input id="homeAddressInput" type="text" value="${esc(state.settings.homeAddress || "")}" aria-label="Home address" autocomplete="street-address"></label></div>
             </section>
-            <section class="card setting-section"><h2>${desktop ? "Automatic local file backup" : "Automatic local backup"}</h2><p class="setting-intro">${desktop ? "Every saved change is written to a local JSON file and a full timestamped recovery copy. All recovery copies are kept. This folder is inside Documents; if Documents is OneDrive-backed, OneDrive may sync the files." : "The app automatically saves edits to this browser and keeps up to 20 previous versions as recovery copies."}</p>
-              ${desktop ? `<div class="notice neutral">Data folder: ${esc(desktopStorageInfo?.dataDirectory || "Documents\\Locum")}<br>${latestText}</div>` : `<div class="notice neutral">${latestText}</div>`}
-              <div class="backup-buttons" style="margin-top:14px">${desktop ? `<button class="button" id="openDataFolder">Open data folder</button><button class="button" id="retrySave" ${saveFailure && !storageLoadFailed ? "" : "hidden"}>Retry saving changes</button>` : `<button class="button primary" id="downloadBackup">⇩ Download backup (.json)</button>`}<button class="button" id="restoreBackup">${desktop ? "⇧ Import / restore JSON backup" : "⇧ Restore from backup"}</button><input class="file-input" id="restoreSettingsFile" type="file" accept=".json,application/json"></div>
+            <section class="card setting-section"><h2>Automatic local file backup</h2><p class="setting-intro">Every saved change is written to a local JSON file and a full timestamped recovery copy. All recovery copies are kept. This folder is inside Documents; if Documents is OneDrive-backed, OneDrive may sync the files.</p>
+              <div class="notice neutral">Data folder: ${esc(desktopStorageInfo?.dataDirectory || "Documents\\Locum")}<br>${latestText}</div>
+              <div class="backup-buttons" style="margin-top:14px"><button class="button" id="openDataFolder">Open data folder</button><button class="button" id="retrySave" ${saveFailure && !storageLoadFailed ? "" : "hidden"}>Retry saving changes</button><button class="button" id="restoreBackup">⇧ Import / restore JSON backup</button><input class="file-input" id="restoreSettingsFile" type="file" accept=".json,application/json"></div>
             </section>
           </div><div>
             <section class="card setting-section"><h2>Export your records</h2><p class="setting-intro">Download income, expenses, dividends and pension as separate sheets in an OpenDocument spreadsheet (.ods). Dates use UK day/month/year format.</p>
@@ -986,7 +950,8 @@
             </section>
             <section class="card setting-section"><h2>Application version</h2><p class="setting-intro">Installed version <strong>${APP_VERSION}</strong>. Releases use semantic versioning: patch updates increment the final number (for example 1.1.2), feature releases increment the middle number.</p></section>
             <section class="card setting-section"><h2>Important notes</h2>
-              ${desktop ? `<div class="notice">Import your latest JSON backup from the browser dashboard the first time you open this desktop app. The browser copy is not removed or changed.</div><div class="notice neutral">The live JSON file and all automatic recovery copies are in the folder shown here. Keep enough free disk space because backups are never automatically deleted.</div>` : `<div class="notice">A browser-based dashboard cannot write files silently to your computer. Download the JSON backup periodically and store it somewhere separate from this device.</div><div class="notice neutral">The first time you use this dashboard, open it in the same browser and profile each time. Clearing browser data or using private browsing may remove your records.</div>`}
+              <div class="notice">On first launch, import an existing JSON backup if you have one. Otherwise, the installed app starts with an empty accounts file.</div>
+              <div class="notice neutral">The live JSON file and all automatic recovery copies are in the folder shown here. Keep enough free disk space because backups are never automatically deleted.</div>
               <div class="notice neutral">The Tax workspace provides estimates only. Confirm IR35 treatment, payroll deductions, allowable expenses, dividends and company tax with HMRC or your accountant.</div>
             </section>
           </div></div>`;
@@ -1074,8 +1039,6 @@
         });
         const exportSettings = document.getElementById("exportSettings");
         if (exportSettings) exportSettings.addEventListener("click", exportWorkbook);
-        const downloadBackup = document.getElementById("downloadBackup");
-        if (downloadBackup) downloadBackup.addEventListener("click", downloadJsonBackup);
         const restoreBackup = document.getElementById("restoreBackup");
         if (restoreBackup) restoreBackup.addEventListener("click", () => document.getElementById("restoreSettingsFile").click());
         const restoreInput = document.getElementById("restoreSettingsFile");
@@ -1224,29 +1187,6 @@
         render();
         if (saved) showToast("Entry deleted.");
       }
-      function readBackups() {
-        try {
-          const value = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
-          return Array.isArray(value) ? value : [];
-        } catch (error) {
-          showToast("Recovery history could not be read: " + error.message, true);
-          return [];
-        }
-      }
-      function download(filename, content, type) {
-        const blob = new Blob([content], { type });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = filename;
-        link.click();
-        URL.revokeObjectURL(url);
-      }
-      function downloadJsonBackup() {
-        const payload = { app: "Locum Accounts Dashboard", exportedAt: new Date().toISOString(), data: state };
-        download(`locum-accounts-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), "application/json");
-        showToast("Backup downloaded. Store it somewhere safe.");
-      }
       async function restoreFromFile(file, input) {
         if (!file) return;
         const reader = new FileReader();
@@ -1256,9 +1196,7 @@
             const parsed = JSON.parse(String(reader.result));
             const candidate = parsed.data || parsed;
             if (!validState(candidate)) throw new Error("This file is not a supported dashboard backup.");
-            if (!confirm(window.accountsStorage
-              ? "Replace the current desktop records with this backup? The browser data will not be changed."
-              : "Replace the records in this browser with the selected backup? A recovery copy of your current data will be kept.")) return;
+            if (!confirm("Replace the current desktop records with this backup? A recovery copy of your current data will be kept.")) return;
             if (!storageLoadFailed && !await saveData()) throw new Error("The current records could not be safely saved, so the restore was cancelled.");
             if (!Array.isArray(candidate.taxes)) candidate.taxes = [];
             delete candidate.priorYear;
@@ -1267,7 +1205,7 @@
             const previousLoadFailure = storageLoadFailed;
             state = candidate;
             storageLoadFailed = false;
-            lastSavedState = window.accountsStorage ? null : lastSavedState;
+            lastSavedState = null;
             saveFailure = "";
             if (!await saveData()) {
               state = currentState;
@@ -1429,13 +1367,12 @@
       document.getElementById("cancelEntry").addEventListener("click", closeEntry);
       document.getElementById("modalBackdrop").addEventListener("click", event => { if (event.target.id === "modalBackdrop") closeEntry(); });
       document.getElementById("entryForm").addEventListener("submit", saveEntry);
-      document.getElementById("restoreFile").addEventListener("change", event => restoreFromFile(event.target.files[0], event.target));
       async function initialize() {
         document.getElementById("appVersion").textContent = `Version ${APP_VERSION}`;
         try {
           state = await loadData();
         } catch (error) {
-          storageLoadFailed = Boolean(window.accountsStorage);
+          storageLoadFailed = true;
           saveFailure = `Could not load the local accounts file: ${error.message}`;
           state = structuredClone(initialState);
           updateSaveIndicator();
