@@ -30,15 +30,17 @@ Your data is stored under `Documents\Locum` in the live `accounts.json` file wit
 
 If `Documents\Locum` is synced to OneDrive or another cloud storage service then your files will be automatically backed up to the cloud. Do not edit the same synchronized account file from multiple computers at the same time to avoid file corruption.
 
-Opening `Locum.html` directly does not load the dashboard; it displays a message directing the user to install the Windows app. This is to avoid data corruption and to ensure security, since the html version would save your data in the web browser.
+Opening `Locum.html` in a browser enables a clearly marked testing mode. Its data is saved only in that browser, may be cleared, and is separate from the installed app. Do not use real account records in browser testing; use the installed Windows app for normal accounts work.
+
+When using the browser testing mode, choose **Load demo data** in the top banner to populate it with the synthetic records in `demo-data.json`. The browser must be able to access that file beside `Locum.html`.
 
 Importing from a JSON file replaces the current records after creating a recovery copy.
 
-Every desktop save writes a complete, timestamped JSON recovery copy before replacing the live file. 
+Every desktop save writes a complete, timestamped JSON recovery copy before replacing the live file. The 20 newest automatic recovery copies are retained; older copies are deleted as new backups are created.
 
-A backup file is automatically made every time a change is made.
+A backup file is automatically made every time a change is made. Unreadable-file recovery notes are kept separately from these JSON backups.
 
-There is an option to manually export to spreadsheet (in `.ods` format, compatible with Excel) for easy sharing with your accountant or manual cross-checking of figures.
+The `.ods` spreadsheet export creates an individual sheet for Income & invoices, Client summary, Expenses, Salary, Dividends, Pension, and Settings & backups. It includes all saved settings and backup details, but omits Overview and Tax. The JSON export includes the full account state, settings, and available backup metadata.
 
 ## Development and packaging
 
@@ -49,9 +51,12 @@ npm test
 npm ci
 npm start
 npm run package:win
+npm run release -- patch
 ```
 
 `npm test` runs the Node.js test suite for backup parsing, state validation, persistence, and recovery behavior. `npm start` runs the Electron desktop app for development; end users should install the Windows installer instead. `npm run package:win` builds a Windows installer into `dist`.
+
+`npm run release -- patch` automates a production release from Windows: it increments the patch version (use `minor`, `major`, or an explicit higher `X.Y.Z` version as needed), runs tests, builds the installer, commits all current changes, pushes `main`, and publishes a GitHub release with generated notes and the installer SHA-256. Git, GitHub CLI (`gh`) authenticated for this repository, and an up-to-date `main` branch are required. The command shows the changes and asks for confirmation before changing versions or committing; pass `--yes` to skip the prompt. Review all local changes before confirming, since they will be included in the release commit.
 
 New builds start without bundled account records. Existing installers in `release` predate the data-removal change and are not modified by source updates; rebuild an installer before distributing a new version. Build output, dependencies, and local account files should not be committed to the repository.
 

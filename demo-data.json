@@ -1,6 +1,6 @@
 {
   "app": "Locum",
-  "exportedAt": "2026-12-29T00:00:00.000Z",
+  "exportedAt": "2026-12-30T00:00:00.000Z",
   "data": {
     "version": 1,
     "hmrcExpenseMigrationVersion": 1,
@@ -33,261 +33,3620 @@
     },
     "income": [
       {
-        "id": "demo-income-2024-001",
-        "date": "2024-08-07",
+        "id": "demo-income-2024-01-01",
+        "date": "2024-01-05",
         "client": "Fictional Health Centre",
-        "invoice": "DEMO-2024-001",
-        "amount": 580,
-        "sent": "2024-08-08",
-        "paid": "2024-09-12",
+        "invoice": "DEMO-2024-01-01",
+        "amount": 618,
+        "sent": "2024-01-06",
+        "paid": "2024-02-03",
         "workplaceAddress": "Fictional Health Centre, Example City",
         "oneWayMiles": 12.5,
         "mileage": 25,
-        "notes": "Synthetic 2024 sample entry."
+        "notes": "Synthetic 2024-01 demo income entry 1."
       },
       {
-        "id": "demo-income-2025-001",
+        "id": "demo-income-2024-01-02",
+        "date": "2024-01-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-01-02",
+        "amount": 703,
+        "sent": "2024-01-20",
+        "paid": "2024-02-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-01 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-02-01",
+        "date": "2024-02-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-02-01",
+        "amount": 631,
+        "sent": "2024-02-06",
+        "paid": "2024-03-05",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-02 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-02-02",
+        "date": "2024-02-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-02-02",
+        "amount": 716,
+        "sent": "2024-02-20",
+        "paid": "2024-03-20",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-02 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-03-01",
+        "date": "2024-03-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-03-01",
+        "amount": 644,
+        "sent": "2024-03-06",
+        "paid": "2024-04-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-03 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-03-02",
+        "date": "2024-03-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-03-02",
+        "amount": 729,
+        "sent": "2024-03-20",
+        "paid": "2024-04-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-03 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-04-01",
+        "date": "2024-04-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-04-01",
+        "amount": 657,
+        "sent": "2024-04-06",
+        "paid": "2024-05-04",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-04 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-04-02",
+        "date": "2024-04-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-04-02",
+        "amount": 742,
+        "sent": "2024-04-20",
+        "paid": "2024-05-19",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-04 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-05-01",
+        "date": "2024-05-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-05-01",
+        "amount": 670,
+        "sent": "2024-05-06",
+        "paid": "2024-06-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-05 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-05-02",
+        "date": "2024-05-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-05-02",
+        "amount": 755,
+        "sent": "2024-05-20",
+        "paid": "2024-06-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-05 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-06-01",
+        "date": "2024-06-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-06-01",
+        "amount": 683,
+        "sent": "2024-06-06",
+        "paid": "2024-07-04",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-06 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-06-02",
+        "date": "2024-06-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-06-02",
+        "amount": 768,
+        "sent": "2024-06-20",
+        "paid": "2024-07-19",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-06 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-07-01",
+        "date": "2024-07-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-07-01",
+        "amount": 696,
+        "sent": "2024-07-06",
+        "paid": "2024-08-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-07 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-07-02",
+        "date": "2024-07-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-07-02",
+        "amount": 781,
+        "sent": "2024-07-20",
+        "paid": "2024-08-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-07 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-08-01",
+        "date": "2024-08-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-08-01",
+        "amount": 709,
+        "sent": "2024-08-06",
+        "paid": "2024-09-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-08 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-08-02",
+        "date": "2024-08-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-08-02",
+        "amount": 794,
+        "sent": "2024-08-20",
+        "paid": "2024-09-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-08 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-09-01",
+        "date": "2024-09-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-09-01",
+        "amount": 722,
+        "sent": "2024-09-06",
+        "paid": "2024-10-04",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-09 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-09-02",
+        "date": "2024-09-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-09-02",
+        "amount": 807,
+        "sent": "2024-09-20",
+        "paid": "2024-10-19",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-09 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-10-01",
+        "date": "2024-10-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-10-01",
+        "amount": 735,
+        "sent": "2024-10-06",
+        "paid": "2024-11-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-10 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-10-02",
+        "date": "2024-10-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-10-02",
+        "amount": 820,
+        "sent": "2024-10-20",
+        "paid": "2024-11-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-10 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-11-01",
+        "date": "2024-11-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-11-01",
+        "amount": 748,
+        "sent": "2024-11-06",
+        "paid": "2024-12-04",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-11 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-11-02",
+        "date": "2024-11-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-11-02",
+        "amount": 833,
+        "sent": "2024-11-20",
+        "paid": "2024-12-19",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-11 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2024-12-01",
+        "date": "2024-12-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2024-12-01",
+        "amount": 761,
+        "sent": "2024-12-06",
+        "paid": "2025-01-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2024-12 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2024-12-02",
+        "date": "2024-12-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2024-12-02",
+        "amount": 846,
+        "sent": "2024-12-20",
+        "paid": "2025-01-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2024-12 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-01-01",
+        "date": "2025-01-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-01-01",
+        "amount": 665,
+        "sent": "2025-01-06",
+        "paid": "2025-02-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-01 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-01-02",
+        "date": "2025-01-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-01-02",
+        "amount": 750,
+        "sent": "2025-01-20",
+        "paid": "2025-02-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-01 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-02-01",
+        "date": "2025-02-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-02-01",
+        "amount": 678,
+        "sent": "2025-02-06",
+        "paid": "2025-03-06",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-02 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-02-02",
+        "date": "2025-02-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-02-02",
+        "amount": 763,
+        "sent": "2025-02-20",
+        "paid": "2025-03-21",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-02 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-03-01",
+        "date": "2025-03-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-03-01",
+        "amount": 691,
+        "sent": "2025-03-06",
+        "paid": "2025-04-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-03 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-03-02",
+        "date": "2025-03-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-03-02",
+        "amount": 776,
+        "sent": "2025-03-20",
+        "paid": "2025-04-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-03 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-04-01",
+        "date": "2025-04-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-04-01",
+        "amount": 704,
+        "sent": "2025-04-06",
+        "paid": "2025-05-04",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-04 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-04-02",
+        "date": "2025-04-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-04-02",
+        "amount": 789,
+        "sent": "2025-04-20",
+        "paid": "2025-05-19",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-04 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-05-01",
+        "date": "2025-05-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-05-01",
+        "amount": 717,
+        "sent": "2025-05-06",
+        "paid": "2025-06-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-05 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-05-02",
+        "date": "2025-05-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-05-02",
+        "amount": 802,
+        "sent": "2025-05-20",
+        "paid": "2025-06-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-05 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-06-01",
+        "date": "2025-06-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-06-01",
+        "amount": 730,
+        "sent": "2025-06-06",
+        "paid": "2025-07-04",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-06 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-06-02",
+        "date": "2025-06-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-06-02",
+        "amount": 815,
+        "sent": "2025-06-20",
+        "paid": "2025-07-19",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-06 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-07-01",
+        "date": "2025-07-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-07-01",
+        "amount": 743,
+        "sent": "2025-07-06",
+        "paid": "2025-08-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-07 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-07-02",
+        "date": "2025-07-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-07-02",
+        "amount": 828,
+        "sent": "2025-07-20",
+        "paid": "2025-08-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-07 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-08-01",
         "date": "2025-08-05",
-        "client": "Example Medical Practice",
-        "invoice": "DEMO-2025-001",
-        "amount": 620,
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-08-01",
+        "amount": 756,
         "sent": "2025-08-06",
-        "paid": "2025-09-11",
+        "paid": "2025-09-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-08 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-08-02",
+        "date": "2025-08-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-08-02",
+        "amount": 841,
+        "sent": "2025-08-20",
+        "paid": "2025-09-18",
         "workplaceAddress": "Example Medical Practice, Example City",
         "oneWayMiles": 8,
         "mileage": 16,
-        "notes": "Synthetic 2025 sample entry."
+        "notes": "Synthetic 2025-08 demo income entry 2."
       },
       {
-        "id": "demo-income-001",
-        "date": "2026-08-05",
-        "client": "Fictional Health Centre",
-        "invoice": "DEMO-2026-001",
-        "amount": 640,
-        "sent": "2026-08-06",
-        "paid": "2026-09-15",
-        "workplaceAddress": "Fictional Health Centre, Example City",
-        "oneWayMiles": 12.5,
-        "mileage": 25,
-        "notes": "Synthetic sample entry."
-      },
-      {
-        "id": "demo-income-002",
-        "date": "2026-08-12",
-        "client": "Fictional Health Centre",
-        "invoice": "DEMO-2026-001",
-        "amount": 720,
-        "sent": "2026-08-13",
-        "paid": "2026-09-15",
-        "workplaceAddress": "Fictional Health Centre, Example City",
-        "oneWayMiles": 12.5,
-        "mileage": 25,
-        "notes": "Same synthetic invoice as demo-income-001."
-      },
-      {
-        "id": "demo-income-003",
-        "date": "2026-09-03",
+        "id": "demo-income-2025-09-01",
+        "date": "2025-09-05",
         "client": "Example Medical Practice",
-        "invoice": "DEMO-2026-002",
+        "invoice": "DEMO-2025-09-01",
+        "amount": 769,
+        "sent": "2025-09-06",
+        "paid": "2025-10-04",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-09 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-09-02",
+        "date": "2025-09-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-09-02",
+        "amount": 854,
+        "sent": "2025-09-20",
+        "paid": "2025-10-19",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-09 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-10-01",
+        "date": "2025-10-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-10-01",
+        "amount": 782,
+        "sent": "2025-10-06",
+        "paid": "2025-11-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-10 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-10-02",
+        "date": "2025-10-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-10-02",
+        "amount": 867,
+        "sent": "2025-10-20",
+        "paid": "2025-11-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-10 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2025-11-01",
+        "date": "2025-11-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2025-11-01",
+        "amount": 795,
+        "sent": "2025-11-06",
+        "paid": "2025-12-04",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-11 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-11-02",
+        "date": "2025-11-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-11-02",
         "amount": 880,
-        "sent": "2026-09-04",
-        "paid": "",
-        "workplaceAddress": "Example Medical Practice, Example City",
-        "oneWayMiles": 8,
-        "mileage": 16,
-        "notes": "Synthetic unpaid invoice for status testing."
-      },
-      {
-        "id": "demo-income-004",
-        "date": "2026-10-21",
-        "client": "Fictional Health Centre",
-        "invoice": "DEMO-2026-003",
-        "amount": 560,
-        "sent": "2026-10-22",
-        "paid": "2026-11-12",
+        "sent": "2025-11-20",
+        "paid": "2025-12-19",
         "workplaceAddress": "Fictional Health Centre, Example City",
         "oneWayMiles": 12.5,
         "mileage": 25,
-        "notes": "Synthetic sample entry."
+        "notes": "Synthetic 2025-11 demo income entry 2."
       },
       {
-        "id": "demo-income-005",
-        "date": "2026-12-08",
+        "id": "demo-income-2025-12-01",
+        "date": "2025-12-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2025-12-01",
+        "amount": 808,
+        "sent": "2025-12-06",
+        "paid": "2026-01-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2025-12 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2025-12-02",
+        "date": "2025-12-19",
         "client": "Example Medical Practice",
-        "invoice": "DEMO-2026-004",
-        "amount": 960,
-        "sent": "2026-12-09",
+        "invoice": "DEMO-2025-12-02",
+        "amount": 893,
+        "sent": "2025-12-20",
+        "paid": "2026-01-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2025-12 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-01-01",
+        "date": "2026-01-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-01-01",
+        "amount": 712,
+        "sent": "2026-01-06",
+        "paid": "2026-02-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-01 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-01-02",
+        "date": "2026-01-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-01-02",
+        "amount": 797,
+        "sent": "2026-01-20",
+        "paid": "2026-02-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-01 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-02-01",
+        "date": "2026-02-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-02-01",
+        "amount": 725,
+        "sent": "2026-02-06",
+        "paid": "2026-03-06",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-02 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-02-02",
+        "date": "2026-02-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-02-02",
+        "amount": 810,
+        "sent": "2026-02-20",
+        "paid": "2026-03-21",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-02 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-03-01",
+        "date": "2026-03-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-03-01",
+        "amount": 738,
+        "sent": "2026-03-06",
+        "paid": "2026-04-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-03 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-03-02",
+        "date": "2026-03-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-03-02",
+        "amount": 823,
+        "sent": "2026-03-20",
+        "paid": "2026-04-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-03 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-04-01",
+        "date": "2026-04-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-04-01",
+        "amount": 751,
+        "sent": "2026-04-06",
+        "paid": "2026-05-04",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-04 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-04-02",
+        "date": "2026-04-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-04-02",
+        "amount": 836,
+        "sent": "2026-04-20",
+        "paid": "2026-05-19",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-04 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-05-01",
+        "date": "2026-05-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-05-01",
+        "amount": 764,
+        "sent": "2026-05-06",
+        "paid": "2026-06-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-05 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-05-02",
+        "date": "2026-05-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-05-02",
+        "amount": 849,
+        "sent": "2026-05-20",
+        "paid": "2026-06-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-05 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-06-01",
+        "date": "2026-06-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-06-01",
+        "amount": 777,
+        "sent": "2026-06-06",
+        "paid": "2026-07-04",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-06 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-06-02",
+        "date": "2026-06-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-06-02",
+        "amount": 862,
+        "sent": "2026-06-20",
+        "paid": "2026-07-19",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-06 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-07-01",
+        "date": "2026-07-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-07-01",
+        "amount": 790,
+        "sent": "2026-07-06",
+        "paid": "2026-08-03",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-07 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-07-02",
+        "date": "2026-07-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-07-02",
+        "amount": 875,
+        "sent": "2026-07-20",
+        "paid": "2026-08-18",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-07 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-08-01",
+        "date": "2026-08-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-08-01",
+        "amount": 803,
+        "sent": "2026-08-06",
+        "paid": "2026-09-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-08 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-08-02",
+        "date": "2026-08-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-08-02",
+        "amount": 888,
+        "sent": "2026-08-20",
+        "paid": "2026-09-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-08 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-09-01",
+        "date": "2026-09-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-09-01",
+        "amount": 816,
+        "sent": "2026-09-06",
+        "paid": "2026-10-04",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-09 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-09-02",
+        "date": "2026-09-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-09-02",
+        "amount": 901,
+        "sent": "2026-09-20",
+        "paid": "2026-10-19",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-09 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-10-01",
+        "date": "2026-10-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-10-01",
+        "amount": 829,
+        "sent": "2026-10-06",
+        "paid": "2026-11-03",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-10 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-10-02",
+        "date": "2026-10-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-10-02",
+        "amount": 914,
+        "sent": "2026-10-20",
+        "paid": "2026-11-18",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-10 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-11-01",
+        "date": "2026-11-05",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-11-01",
+        "amount": 842,
+        "sent": "2026-11-06",
+        "paid": "2026-12-04",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-11 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-11-02",
+        "date": "2026-11-19",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-11-02",
+        "amount": 927,
+        "sent": "2026-11-20",
+        "paid": "2026-12-19",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-11 demo income entry 2."
+      },
+      {
+        "id": "demo-income-2026-12-01",
+        "date": "2026-12-05",
+        "client": "Example Medical Practice",
+        "invoice": "DEMO-2026-12-01",
+        "amount": 855,
+        "sent": "2026-12-06",
+        "paid": "2026-12-28",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic 2026-12 demo income entry 1."
+      },
+      {
+        "id": "demo-income-2026-12-02",
+        "date": "2026-12-19",
+        "client": "Fictional Health Centre",
+        "invoice": "DEMO-2026-12-02",
+        "amount": 940,
+        "sent": "2026-12-20",
+        "paid": "",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic 2026-12 demo income entry 2."
+      },
+      {
+        "id": "demo-income-future-2027-01-07-01",
+        "date": "2027-01-07",
+        "client": "Fictional Health Centre",
+        "invoice": "",
+        "amount": 720,
+        "sent": "",
+        "paid": "",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic booked future work for 2027-01."
+      },
+      {
+        "id": "demo-income-future-2027-01-21-02",
+        "date": "2027-01-21",
+        "client": "Example Medical Practice",
+        "invoice": "",
+        "amount": 840,
+        "sent": "",
         "paid": "",
         "workplaceAddress": "Example Medical Practice, Example City",
         "oneWayMiles": 8,
         "mileage": 16,
-        "notes": "Synthetic recent unpaid invoice."
+        "notes": "Synthetic booked future work for 2027-01."
+      },
+      {
+        "id": "demo-income-future-2027-02-04-03",
+        "date": "2027-02-04",
+        "client": "Example Medical Practice",
+        "invoice": "",
+        "amount": 760,
+        "sent": "",
+        "paid": "",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic booked future work for 2027-02."
+      },
+      {
+        "id": "demo-income-future-2027-02-18-04",
+        "date": "2027-02-18",
+        "client": "Fictional Health Centre",
+        "invoice": "",
+        "amount": 910,
+        "sent": "",
+        "paid": "",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic booked future work for 2027-02."
+      },
+      {
+        "id": "demo-income-future-2027-03-04-05",
+        "date": "2027-03-04",
+        "client": "Fictional Health Centre",
+        "invoice": "",
+        "amount": 780,
+        "sent": "",
+        "paid": "",
+        "workplaceAddress": "Fictional Health Centre, Example City",
+        "oneWayMiles": 12.5,
+        "mileage": 25,
+        "notes": "Synthetic booked future work for 2027-03."
+      },
+      {
+        "id": "demo-income-future-2027-03-18-06",
+        "date": "2027-03-18",
+        "client": "Example Medical Practice",
+        "invoice": "",
+        "amount": 880,
+        "sent": "",
+        "paid": "",
+        "workplaceAddress": "Example Medical Practice, Example City",
+        "oneWayMiles": 8,
+        "mileage": 16,
+        "notes": "Synthetic booked future work for 2027-03."
       }
     ],
     "expenses": [
       {
-        "id": "demo-expense-2024-001",
-        "date": "2024-09-11",
-        "description": "Accountancy service",
-        "category": "Accountant fees",
-        "amount": 210,
-        "taxTreatment": "Allowable",
-        "notes": "Synthetic 2024 sample expense."
-      },
-      {
-        "id": "demo-expense-2025-001",
-        "date": "2025-09-14",
-        "description": "Professional cover",
-        "category": "Insurance",
-        "amount": 155,
-        "taxTreatment": "Allowable",
-        "notes": "Synthetic 2025 sample expense."
-      },
-      {
-        "id": "demo-expense-001",
-        "date": "2026-08-18",
-        "description": "Accountancy service",
-        "category": "Accountant fees",
-        "amount": 240,
-        "taxTreatment": "Allowable",
-        "notes": "Synthetic sample expense."
-      },
-      {
-        "id": "demo-expense-002",
-        "date": "2026-09-07",
+        "id": "demo-expense-2024-01-01",
+        "date": "2024-01-10",
         "description": "Clinical reference materials",
         "category": "Training",
-        "amount": 78.5,
+        "amount": 56.5,
         "taxTreatment": "Needs review",
-        "notes": "Synthetic sample expense."
+        "notes": "Synthetic 2024-01 demo expense entry 1."
       },
       {
-        "id": "demo-expense-003",
-        "date": "2026-11-03",
+        "id": "demo-expense-2024-01-02",
+        "date": "2024-01-24",
         "description": "Practice software subscription",
         "category": "Office & software",
-        "amount": 32,
+        "amount": 74,
         "taxTreatment": "Allowable",
-        "notes": "Synthetic sample expense."
+        "notes": "Synthetic 2024-01 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-02-01",
+        "date": "2024-02-10",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 60.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-02 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-02-02",
+        "date": "2024-02-24",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 78,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2024-02 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-03-01",
+        "date": "2024-03-10",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 64.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2024-03 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-03-02",
+        "date": "2024-03-24",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 82,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-03 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-04-01",
+        "date": "2024-04-10",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 68.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-04 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-04-02",
+        "date": "2024-04-24",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 86,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2024-04 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-05-01",
+        "date": "2024-05-10",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 72.5,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2024-05 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-05-02",
+        "date": "2024-05-24",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 90,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-05 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-06-01",
+        "date": "2024-06-10",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 76.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-06 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-06-02",
+        "date": "2024-06-24",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 94,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-06 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-07-01",
+        "date": "2024-07-10",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 80.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-07 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-07-02",
+        "date": "2024-07-24",
+        "description": "Professional indemnity cover",
+        "category": "Insurance",
+        "amount": 98,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-07 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-08-01",
+        "date": "2024-08-10",
+        "description": "Professional indemnity cover",
+        "category": "Insurance",
+        "amount": 84.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-08 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-08-02",
+        "date": "2024-08-24",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 102,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2024-08 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-09-01",
+        "date": "2024-09-10",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 88.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2024-09 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-09-02",
+        "date": "2024-09-24",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 106,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-09 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-10-01",
+        "date": "2024-10-10",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 92.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-10 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-10-02",
+        "date": "2024-10-24",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 110,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2024-10 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-11-01",
+        "date": "2024-11-10",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 96.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2024-11 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-11-02",
+        "date": "2024-11-24",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 114,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-11 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2024-12-01",
+        "date": "2024-12-10",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 100.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2024-12 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2024-12-02",
+        "date": "2024-12-24",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 118,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2024-12 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-01-01",
+        "date": "2025-01-10",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 65.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-01 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-01-02",
+        "date": "2025-01-24",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 83,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2025-01 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-02-01",
+        "date": "2025-02-10",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 69.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2025-02 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-02-02",
+        "date": "2025-02-24",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 87,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-02 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-03-01",
+        "date": "2025-03-10",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 73.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-03 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-03-02",
+        "date": "2025-03-24",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 91,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2025-03 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-04-01",
+        "date": "2025-04-10",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 77.5,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2025-04 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-04-02",
+        "date": "2025-04-24",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 95,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-04 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-05-01",
+        "date": "2025-05-10",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 81.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-05 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-05-02",
+        "date": "2025-05-24",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 99,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-05 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-06-01",
+        "date": "2025-06-10",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 85.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-06 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-06-02",
+        "date": "2025-06-24",
+        "description": "Professional indemnity cover",
+        "category": "Insurance",
+        "amount": 103,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-06 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-07-01",
+        "date": "2025-07-10",
+        "description": "Professional indemnity cover",
+        "category": "Insurance",
+        "amount": 89.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-07 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-07-02",
+        "date": "2025-07-24",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 107,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2025-07 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-08-01",
+        "date": "2025-08-10",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 93.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2025-08 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-08-02",
+        "date": "2025-08-24",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 111,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-08 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-09-01",
+        "date": "2025-09-10",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 97.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-09 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-09-02",
+        "date": "2025-09-24",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 115,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2025-09 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-10-01",
+        "date": "2025-10-10",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 101.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2025-10 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-10-02",
+        "date": "2025-10-24",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 119,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-10 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-11-01",
+        "date": "2025-11-10",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 105.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-11 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-11-02",
+        "date": "2025-11-24",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 123,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2025-11 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2025-12-01",
+        "date": "2025-12-10",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 109.5,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2025-12 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2025-12-02",
+        "date": "2025-12-24",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 127,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2025-12 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-01-01",
+        "date": "2026-01-10",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 74.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2026-01 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-01-02",
+        "date": "2026-01-24",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 92,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-01 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-02-01",
+        "date": "2026-02-10",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 78.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-02 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-02-02",
+        "date": "2026-02-24",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 96,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2026-02 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-03-01",
+        "date": "2026-03-10",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 82.5,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2026-03 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-03-02",
+        "date": "2026-03-24",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 100,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-03 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-04-01",
+        "date": "2026-04-10",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 86.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-04 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-04-02",
+        "date": "2026-04-24",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 104,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-04 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-05-01",
+        "date": "2026-05-10",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 90.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-05 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-05-02",
+        "date": "2026-05-24",
+        "description": "Professional indemnity cover",
+        "category": "Insurance",
+        "amount": 108,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-05 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-06-01",
+        "date": "2026-06-10",
+        "description": "Professional indemnity cover",
+        "category": "Insurance",
+        "amount": 94.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-06 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-06-02",
+        "date": "2026-06-24",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 112,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2026-06 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-07-01",
+        "date": "2026-07-10",
+        "description": "Clinical reference materials",
+        "category": "Training",
+        "amount": 98.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2026-07 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-07-02",
+        "date": "2026-07-24",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 116,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-07 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-08-01",
+        "date": "2026-08-10",
+        "description": "Practice software subscription",
+        "category": "Office & software",
+        "amount": 102.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-08 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-08-02",
+        "date": "2026-08-24",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 120,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2026-08 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-09-01",
+        "date": "2026-09-10",
+        "description": "Clinical equipment",
+        "category": "Equipment",
+        "amount": 106.5,
+        "taxTreatment": "Needs review",
+        "notes": "Synthetic 2026-09 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-09-02",
+        "date": "2026-09-24",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 124,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-09 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-10-01",
+        "date": "2026-10-10",
+        "description": "Client travel costs",
+        "category": "Travel",
+        "amount": 110.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-10 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-10-02",
+        "date": "2026-10-24",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 128,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2026-10 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-11-01",
+        "date": "2026-11-10",
+        "description": "Personal device accessories",
+        "category": "Other",
+        "amount": 114.5,
+        "taxTreatment": "Disallowable",
+        "notes": "Synthetic 2026-11 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-11-02",
+        "date": "2026-11-24",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 132,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-11 demo expense entry 2."
+      },
+      {
+        "id": "demo-expense-2026-12-01",
+        "date": "2026-12-10",
+        "description": "Bank service charge",
+        "category": "Bank charges",
+        "amount": 118.5,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-12 demo expense entry 1."
+      },
+      {
+        "id": "demo-expense-2026-12-02",
+        "date": "2026-12-24",
+        "description": "Accountancy service",
+        "category": "Accountant fees",
+        "amount": 136,
+        "taxTreatment": "Allowable",
+        "notes": "Synthetic 2026-12 demo expense entry 2."
       }
     ],
     "salary": [
       {
-        "id": "demo-salary-2024-001",
+        "id": "demo-salary-2024-01-01",
+        "date": "2024-01-15",
+        "amount": 660,
+        "notes": "Synthetic 2024-01 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-01-02",
+        "date": "2024-01-31",
+        "amount": 685,
+        "notes": "Synthetic 2024-01 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-02-01",
+        "date": "2024-02-15",
+        "amount": 670,
+        "notes": "Synthetic 2024-02 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-02-02",
+        "date": "2024-02-29",
+        "amount": 695,
+        "notes": "Synthetic 2024-02 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-03-01",
+        "date": "2024-03-15",
+        "amount": 650,
+        "notes": "Synthetic 2024-03 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-03-02",
+        "date": "2024-03-31",
+        "amount": 675,
+        "notes": "Synthetic 2024-03 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-04-01",
+        "date": "2024-04-15",
+        "amount": 660,
+        "notes": "Synthetic 2024-04 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-04-02",
+        "date": "2024-04-30",
+        "amount": 685,
+        "notes": "Synthetic 2024-04 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-05-01",
+        "date": "2024-05-15",
+        "amount": 670,
+        "notes": "Synthetic 2024-05 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-05-02",
+        "date": "2024-05-31",
+        "amount": 695,
+        "notes": "Synthetic 2024-05 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-06-01",
+        "date": "2024-06-15",
+        "amount": 650,
+        "notes": "Synthetic 2024-06 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-06-02",
+        "date": "2024-06-30",
+        "amount": 675,
+        "notes": "Synthetic 2024-06 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-07-01",
+        "date": "2024-07-15",
+        "amount": 660,
+        "notes": "Synthetic 2024-07 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-07-02",
+        "date": "2024-07-31",
+        "amount": 685,
+        "notes": "Synthetic 2024-07 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-08-01",
+        "date": "2024-08-15",
+        "amount": 670,
+        "notes": "Synthetic 2024-08 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-08-02",
         "date": "2024-08-31",
-        "amount": 1200,
-        "notes": "Synthetic 2024 salary payment."
+        "amount": 695,
+        "notes": "Synthetic 2024-08 salary instalment 2."
       },
       {
-        "id": "demo-salary-2025-001",
+        "id": "demo-salary-2024-09-01",
+        "date": "2024-09-15",
+        "amount": 650,
+        "notes": "Synthetic 2024-09 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-09-02",
+        "date": "2024-09-30",
+        "amount": 675,
+        "notes": "Synthetic 2024-09 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-10-01",
+        "date": "2024-10-15",
+        "amount": 660,
+        "notes": "Synthetic 2024-10 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-10-02",
+        "date": "2024-10-31",
+        "amount": 685,
+        "notes": "Synthetic 2024-10 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-11-01",
+        "date": "2024-11-15",
+        "amount": 670,
+        "notes": "Synthetic 2024-11 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-11-02",
+        "date": "2024-11-30",
+        "amount": 695,
+        "notes": "Synthetic 2024-11 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2024-12-01",
+        "date": "2024-12-15",
+        "amount": 650,
+        "notes": "Synthetic 2024-12 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2024-12-02",
+        "date": "2024-12-31",
+        "amount": 675,
+        "notes": "Synthetic 2024-12 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-01-01",
+        "date": "2025-01-15",
+        "amount": 695,
+        "notes": "Synthetic 2025-01 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-01-02",
+        "date": "2025-01-31",
+        "amount": 720,
+        "notes": "Synthetic 2025-01 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-02-01",
+        "date": "2025-02-15",
+        "amount": 705,
+        "notes": "Synthetic 2025-02 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-02-02",
+        "date": "2025-02-28",
+        "amount": 730,
+        "notes": "Synthetic 2025-02 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-03-01",
+        "date": "2025-03-15",
+        "amount": 685,
+        "notes": "Synthetic 2025-03 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-03-02",
+        "date": "2025-03-31",
+        "amount": 710,
+        "notes": "Synthetic 2025-03 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-04-01",
+        "date": "2025-04-15",
+        "amount": 695,
+        "notes": "Synthetic 2025-04 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-04-02",
+        "date": "2025-04-30",
+        "amount": 720,
+        "notes": "Synthetic 2025-04 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-05-01",
+        "date": "2025-05-15",
+        "amount": 705,
+        "notes": "Synthetic 2025-05 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-05-02",
+        "date": "2025-05-31",
+        "amount": 730,
+        "notes": "Synthetic 2025-05 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-06-01",
+        "date": "2025-06-15",
+        "amount": 685,
+        "notes": "Synthetic 2025-06 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-06-02",
+        "date": "2025-06-30",
+        "amount": 710,
+        "notes": "Synthetic 2025-06 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-07-01",
+        "date": "2025-07-15",
+        "amount": 695,
+        "notes": "Synthetic 2025-07 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-07-02",
+        "date": "2025-07-31",
+        "amount": 720,
+        "notes": "Synthetic 2025-07 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-08-01",
+        "date": "2025-08-15",
+        "amount": 705,
+        "notes": "Synthetic 2025-08 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-08-02",
         "date": "2025-08-31",
-        "amount": 1300,
-        "notes": "Synthetic 2025 salary payment."
+        "amount": 730,
+        "notes": "Synthetic 2025-08 salary instalment 2."
       },
       {
-        "id": "demo-salary-2026-001",
+        "id": "demo-salary-2025-09-01",
+        "date": "2025-09-15",
+        "amount": 685,
+        "notes": "Synthetic 2025-09 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-09-02",
+        "date": "2025-09-30",
+        "amount": 710,
+        "notes": "Synthetic 2025-09 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-10-01",
+        "date": "2025-10-15",
+        "amount": 695,
+        "notes": "Synthetic 2025-10 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-10-02",
+        "date": "2025-10-31",
+        "amount": 720,
+        "notes": "Synthetic 2025-10 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-11-01",
+        "date": "2025-11-15",
+        "amount": 705,
+        "notes": "Synthetic 2025-11 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-11-02",
+        "date": "2025-11-30",
+        "amount": 730,
+        "notes": "Synthetic 2025-11 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2025-12-01",
+        "date": "2025-12-15",
+        "amount": 685,
+        "notes": "Synthetic 2025-12 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2025-12-02",
+        "date": "2025-12-31",
+        "amount": 710,
+        "notes": "Synthetic 2025-12 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-01-01",
+        "date": "2026-01-15",
+        "amount": 730,
+        "notes": "Synthetic 2026-01 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-01-02",
+        "date": "2026-01-31",
+        "amount": 755,
+        "notes": "Synthetic 2026-01 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-02-01",
+        "date": "2026-02-15",
+        "amount": 740,
+        "notes": "Synthetic 2026-02 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-02-02",
+        "date": "2026-02-28",
+        "amount": 765,
+        "notes": "Synthetic 2026-02 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-03-01",
+        "date": "2026-03-15",
+        "amount": 720,
+        "notes": "Synthetic 2026-03 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-03-02",
+        "date": "2026-03-31",
+        "amount": 745,
+        "notes": "Synthetic 2026-03 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-04-01",
+        "date": "2026-04-15",
+        "amount": 730,
+        "notes": "Synthetic 2026-04 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-04-02",
+        "date": "2026-04-30",
+        "amount": 755,
+        "notes": "Synthetic 2026-04 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-05-01",
+        "date": "2026-05-15",
+        "amount": 740,
+        "notes": "Synthetic 2026-05 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-05-02",
+        "date": "2026-05-31",
+        "amount": 765,
+        "notes": "Synthetic 2026-05 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-06-01",
+        "date": "2026-06-15",
+        "amount": 720,
+        "notes": "Synthetic 2026-06 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-06-02",
+        "date": "2026-06-30",
+        "amount": 745,
+        "notes": "Synthetic 2026-06 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-07-01",
+        "date": "2026-07-15",
+        "amount": 730,
+        "notes": "Synthetic 2026-07 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-07-02",
+        "date": "2026-07-31",
+        "amount": 755,
+        "notes": "Synthetic 2026-07 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-08-01",
+        "date": "2026-08-15",
+        "amount": 740,
+        "notes": "Synthetic 2026-08 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-08-02",
         "date": "2026-08-31",
-        "amount": 1375,
-        "notes": "Synthetic 2026 salary payment."
+        "amount": 765,
+        "notes": "Synthetic 2026-08 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-09-01",
+        "date": "2026-09-15",
+        "amount": 720,
+        "notes": "Synthetic 2026-09 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-09-02",
+        "date": "2026-09-30",
+        "amount": 745,
+        "notes": "Synthetic 2026-09 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-10-01",
+        "date": "2026-10-15",
+        "amount": 730,
+        "notes": "Synthetic 2026-10 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-10-02",
+        "date": "2026-10-31",
+        "amount": 755,
+        "notes": "Synthetic 2026-10 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-11-01",
+        "date": "2026-11-15",
+        "amount": 740,
+        "notes": "Synthetic 2026-11 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-11-02",
+        "date": "2026-11-30",
+        "amount": 765,
+        "notes": "Synthetic 2026-11 salary instalment 2."
+      },
+      {
+        "id": "demo-salary-2026-12-01",
+        "date": "2026-12-15",
+        "amount": 720,
+        "notes": "Synthetic 2026-12 salary instalment 1."
+      },
+      {
+        "id": "demo-salary-2026-12-02",
+        "date": "2026-12-31",
+        "amount": 745,
+        "notes": "Synthetic 2026-12 salary instalment 2."
       }
     ],
     "dividends": [
       {
-        "id": "demo-dividend-2024-001",
+        "id": "demo-dividend-2024-01-01",
+        "date": "2024-01-12",
+        "amount": 150,
+        "notes": "Synthetic 2024-01 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-01-02",
+        "date": "2024-01-31",
+        "amount": 170,
+        "notes": "Synthetic 2024-01 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-02-01",
+        "date": "2024-02-12",
+        "amount": 155,
+        "notes": "Synthetic 2024-02 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-02-02",
+        "date": "2024-02-29",
+        "amount": 175,
+        "notes": "Synthetic 2024-02 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-03-01",
+        "date": "2024-03-12",
+        "amount": 160,
+        "notes": "Synthetic 2024-03 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-03-02",
+        "date": "2024-03-31",
+        "amount": 180,
+        "notes": "Synthetic 2024-03 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-04-01",
+        "date": "2024-04-12",
+        "amount": 165,
+        "notes": "Synthetic 2024-04 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-04-02",
+        "date": "2024-04-30",
+        "amount": 185,
+        "notes": "Synthetic 2024-04 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-05-01",
+        "date": "2024-05-12",
+        "amount": 170,
+        "notes": "Synthetic 2024-05 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-05-02",
+        "date": "2024-05-31",
+        "amount": 190,
+        "notes": "Synthetic 2024-05 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-06-01",
+        "date": "2024-06-12",
+        "amount": 175,
+        "notes": "Synthetic 2024-06 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-06-02",
+        "date": "2024-06-30",
+        "amount": 195,
+        "notes": "Synthetic 2024-06 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-07-01",
+        "date": "2024-07-12",
+        "amount": 180,
+        "notes": "Synthetic 2024-07 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-07-02",
+        "date": "2024-07-31",
+        "amount": 200,
+        "notes": "Synthetic 2024-07 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-08-01",
+        "date": "2024-08-12",
+        "amount": 185,
+        "notes": "Synthetic 2024-08 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-08-02",
+        "date": "2024-08-31",
+        "amount": 205,
+        "notes": "Synthetic 2024-08 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-09-01",
+        "date": "2024-09-12",
+        "amount": 190,
+        "notes": "Synthetic 2024-09 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-09-02",
+        "date": "2024-09-30",
+        "amount": 210,
+        "notes": "Synthetic 2024-09 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-10-01",
+        "date": "2024-10-12",
+        "amount": 195,
+        "notes": "Synthetic 2024-10 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-10-02",
+        "date": "2024-10-31",
+        "amount": 215,
+        "notes": "Synthetic 2024-10 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-11-01",
+        "date": "2024-11-12",
+        "amount": 200,
+        "notes": "Synthetic 2024-11 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-11-02",
+        "date": "2024-11-30",
+        "amount": 220,
+        "notes": "Synthetic 2024-11 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2024-12-01",
+        "date": "2024-12-12",
+        "amount": 205,
+        "notes": "Synthetic 2024-12 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2024-12-02",
         "date": "2024-12-31",
-        "amount": 400,
-        "notes": "Synthetic 2024 dividend."
+        "amount": 225,
+        "notes": "Synthetic 2024-12 interim dividend 2."
       },
       {
-        "id": "demo-dividend-2025-001",
-        "date": "2025-12-15",
-        "amount": 450,
-        "notes": "Synthetic 2025 dividend."
+        "id": "demo-dividend-2025-01-01",
+        "date": "2025-01-12",
+        "amount": 162,
+        "notes": "Synthetic 2025-01 interim dividend 1."
       },
       {
-        "id": "demo-dividend-001",
+        "id": "demo-dividend-2025-01-02",
+        "date": "2025-01-31",
+        "amount": 182,
+        "notes": "Synthetic 2025-01 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-02-01",
+        "date": "2025-02-12",
+        "amount": 167,
+        "notes": "Synthetic 2025-02 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-02-02",
+        "date": "2025-02-28",
+        "amount": 187,
+        "notes": "Synthetic 2025-02 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-03-01",
+        "date": "2025-03-12",
+        "amount": 172,
+        "notes": "Synthetic 2025-03 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-03-02",
+        "date": "2025-03-31",
+        "amount": 192,
+        "notes": "Synthetic 2025-03 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-04-01",
+        "date": "2025-04-12",
+        "amount": 177,
+        "notes": "Synthetic 2025-04 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-04-02",
+        "date": "2025-04-30",
+        "amount": 197,
+        "notes": "Synthetic 2025-04 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-05-01",
+        "date": "2025-05-12",
+        "amount": 182,
+        "notes": "Synthetic 2025-05 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-05-02",
+        "date": "2025-05-31",
+        "amount": 202,
+        "notes": "Synthetic 2025-05 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-06-01",
+        "date": "2025-06-12",
+        "amount": 187,
+        "notes": "Synthetic 2025-06 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-06-02",
+        "date": "2025-06-30",
+        "amount": 207,
+        "notes": "Synthetic 2025-06 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-07-01",
+        "date": "2025-07-12",
+        "amount": 192,
+        "notes": "Synthetic 2025-07 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-07-02",
+        "date": "2025-07-31",
+        "amount": 212,
+        "notes": "Synthetic 2025-07 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-08-01",
+        "date": "2025-08-12",
+        "amount": 197,
+        "notes": "Synthetic 2025-08 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-08-02",
+        "date": "2025-08-31",
+        "amount": 217,
+        "notes": "Synthetic 2025-08 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-09-01",
+        "date": "2025-09-12",
+        "amount": 202,
+        "notes": "Synthetic 2025-09 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-09-02",
+        "date": "2025-09-30",
+        "amount": 222,
+        "notes": "Synthetic 2025-09 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-10-01",
+        "date": "2025-10-12",
+        "amount": 207,
+        "notes": "Synthetic 2025-10 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-10-02",
+        "date": "2025-10-31",
+        "amount": 227,
+        "notes": "Synthetic 2025-10 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-11-01",
+        "date": "2025-11-12",
+        "amount": 212,
+        "notes": "Synthetic 2025-11 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-11-02",
+        "date": "2025-11-30",
+        "amount": 232,
+        "notes": "Synthetic 2025-11 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2025-12-01",
+        "date": "2025-12-12",
+        "amount": 217,
+        "notes": "Synthetic 2025-12 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2025-12-02",
+        "date": "2025-12-31",
+        "amount": 237,
+        "notes": "Synthetic 2025-12 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-01-01",
+        "date": "2026-01-12",
+        "amount": 174,
+        "notes": "Synthetic 2026-01 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-01-02",
+        "date": "2026-01-31",
+        "amount": 194,
+        "notes": "Synthetic 2026-01 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-02-01",
+        "date": "2026-02-12",
+        "amount": 179,
+        "notes": "Synthetic 2026-02 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-02-02",
+        "date": "2026-02-28",
+        "amount": 199,
+        "notes": "Synthetic 2026-02 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-03-01",
+        "date": "2026-03-12",
+        "amount": 184,
+        "notes": "Synthetic 2026-03 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-03-02",
+        "date": "2026-03-31",
+        "amount": 204,
+        "notes": "Synthetic 2026-03 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-04-01",
+        "date": "2026-04-12",
+        "amount": 189,
+        "notes": "Synthetic 2026-04 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-04-02",
+        "date": "2026-04-30",
+        "amount": 209,
+        "notes": "Synthetic 2026-04 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-05-01",
+        "date": "2026-05-12",
+        "amount": 194,
+        "notes": "Synthetic 2026-05 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-05-02",
+        "date": "2026-05-31",
+        "amount": 214,
+        "notes": "Synthetic 2026-05 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-06-01",
+        "date": "2026-06-12",
+        "amount": 199,
+        "notes": "Synthetic 2026-06 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-06-02",
+        "date": "2026-06-30",
+        "amount": 219,
+        "notes": "Synthetic 2026-06 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-07-01",
+        "date": "2026-07-12",
+        "amount": 204,
+        "notes": "Synthetic 2026-07 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-07-02",
+        "date": "2026-07-31",
+        "amount": 224,
+        "notes": "Synthetic 2026-07 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-08-01",
+        "date": "2026-08-12",
+        "amount": 209,
+        "notes": "Synthetic 2026-08 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-08-02",
+        "date": "2026-08-31",
+        "amount": 229,
+        "notes": "Synthetic 2026-08 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-09-01",
+        "date": "2026-09-12",
+        "amount": 214,
+        "notes": "Synthetic 2026-09 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-09-02",
         "date": "2026-09-30",
-        "amount": 500,
-        "notes": "Synthetic sample dividend."
+        "amount": 234,
+        "notes": "Synthetic 2026-09 interim dividend 2."
       },
       {
-        "id": "demo-dividend-002",
-        "date": "2026-12-15",
-        "amount": 350,
-        "notes": "Synthetic sample dividend."
+        "id": "demo-dividend-2026-10-01",
+        "date": "2026-10-12",
+        "amount": 219,
+        "notes": "Synthetic 2026-10 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-10-02",
+        "date": "2026-10-31",
+        "amount": 239,
+        "notes": "Synthetic 2026-10 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-11-01",
+        "date": "2026-11-12",
+        "amount": 224,
+        "notes": "Synthetic 2026-11 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-11-02",
+        "date": "2026-11-30",
+        "amount": 244,
+        "notes": "Synthetic 2026-11 interim dividend 2."
+      },
+      {
+        "id": "demo-dividend-2026-12-01",
+        "date": "2026-12-12",
+        "amount": 229,
+        "notes": "Synthetic 2026-12 interim dividend 1."
+      },
+      {
+        "id": "demo-dividend-2026-12-02",
+        "date": "2026-12-31",
+        "amount": 249,
+        "notes": "Synthetic 2026-12 interim dividend 2."
       }
     ],
     "pension": [
       {
-        "id": "demo-pension-2024-001",
+        "id": "demo-pension-2024-01-01",
+        "date": "2024-01-15",
+        "amount": 118,
+        "notes": "Synthetic 2024-01 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-01-02",
+        "date": "2024-01-31",
+        "amount": 133,
+        "notes": "Synthetic 2024-01 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-02-01",
+        "date": "2024-02-15",
+        "amount": 121,
+        "notes": "Synthetic 2024-02 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-02-02",
+        "date": "2024-02-29",
+        "amount": 136,
+        "notes": "Synthetic 2024-02 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-03-01",
+        "date": "2024-03-15",
+        "amount": 124,
+        "notes": "Synthetic 2024-03 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-03-02",
+        "date": "2024-03-31",
+        "amount": 139,
+        "notes": "Synthetic 2024-03 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-04-01",
+        "date": "2024-04-15",
+        "amount": 127,
+        "notes": "Synthetic 2024-04 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-04-02",
+        "date": "2024-04-30",
+        "amount": 142,
+        "notes": "Synthetic 2024-04 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-05-01",
+        "date": "2024-05-15",
+        "amount": 130,
+        "notes": "Synthetic 2024-05 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-05-02",
+        "date": "2024-05-31",
+        "amount": 145,
+        "notes": "Synthetic 2024-05 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-06-01",
+        "date": "2024-06-15",
+        "amount": 133,
+        "notes": "Synthetic 2024-06 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-06-02",
+        "date": "2024-06-30",
+        "amount": 148,
+        "notes": "Synthetic 2024-06 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-07-01",
+        "date": "2024-07-15",
+        "amount": 136,
+        "notes": "Synthetic 2024-07 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-07-02",
+        "date": "2024-07-31",
+        "amount": 151,
+        "notes": "Synthetic 2024-07 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-08-01",
+        "date": "2024-08-15",
+        "amount": 139,
+        "notes": "Synthetic 2024-08 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-08-02",
+        "date": "2024-08-31",
+        "amount": 154,
+        "notes": "Synthetic 2024-08 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-09-01",
+        "date": "2024-09-15",
+        "amount": 142,
+        "notes": "Synthetic 2024-09 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-09-02",
+        "date": "2024-09-30",
+        "amount": 157,
+        "notes": "Synthetic 2024-09 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-10-01",
+        "date": "2024-10-15",
+        "amount": 145,
+        "notes": "Synthetic 2024-10 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-10-02",
         "date": "2024-10-31",
-        "amount": 250,
-        "notes": "Synthetic 2024 company contribution."
+        "amount": 160,
+        "notes": "Synthetic 2024-10 company pension contribution 2."
       },
       {
-        "id": "demo-pension-2025-001",
+        "id": "demo-pension-2024-11-01",
+        "date": "2024-11-15",
+        "amount": 148,
+        "notes": "Synthetic 2024-11 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-11-02",
+        "date": "2024-11-30",
+        "amount": 163,
+        "notes": "Synthetic 2024-11 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2024-12-01",
+        "date": "2024-12-15",
+        "amount": 151,
+        "notes": "Synthetic 2024-12 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2024-12-02",
+        "date": "2024-12-31",
+        "amount": 166,
+        "notes": "Synthetic 2024-12 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-01-01",
+        "date": "2025-01-15",
+        "amount": 126,
+        "notes": "Synthetic 2025-01 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-01-02",
+        "date": "2025-01-31",
+        "amount": 141,
+        "notes": "Synthetic 2025-01 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-02-01",
+        "date": "2025-02-15",
+        "amount": 129,
+        "notes": "Synthetic 2025-02 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-02-02",
+        "date": "2025-02-28",
+        "amount": 144,
+        "notes": "Synthetic 2025-02 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-03-01",
+        "date": "2025-03-15",
+        "amount": 132,
+        "notes": "Synthetic 2025-03 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-03-02",
+        "date": "2025-03-31",
+        "amount": 147,
+        "notes": "Synthetic 2025-03 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-04-01",
+        "date": "2025-04-15",
+        "amount": 135,
+        "notes": "Synthetic 2025-04 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-04-02",
+        "date": "2025-04-30",
+        "amount": 150,
+        "notes": "Synthetic 2025-04 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-05-01",
+        "date": "2025-05-15",
+        "amount": 138,
+        "notes": "Synthetic 2025-05 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-05-02",
+        "date": "2025-05-31",
+        "amount": 153,
+        "notes": "Synthetic 2025-05 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-06-01",
+        "date": "2025-06-15",
+        "amount": 141,
+        "notes": "Synthetic 2025-06 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-06-02",
+        "date": "2025-06-30",
+        "amount": 156,
+        "notes": "Synthetic 2025-06 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-07-01",
+        "date": "2025-07-15",
+        "amount": 144,
+        "notes": "Synthetic 2025-07 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-07-02",
+        "date": "2025-07-31",
+        "amount": 159,
+        "notes": "Synthetic 2025-07 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-08-01",
+        "date": "2025-08-15",
+        "amount": 147,
+        "notes": "Synthetic 2025-08 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-08-02",
+        "date": "2025-08-31",
+        "amount": 162,
+        "notes": "Synthetic 2025-08 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-09-01",
+        "date": "2025-09-15",
+        "amount": 150,
+        "notes": "Synthetic 2025-09 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-09-02",
+        "date": "2025-09-30",
+        "amount": 165,
+        "notes": "Synthetic 2025-09 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-10-01",
+        "date": "2025-10-15",
+        "amount": 153,
+        "notes": "Synthetic 2025-10 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-10-02",
         "date": "2025-10-31",
-        "amount": 275,
-        "notes": "Synthetic 2025 company contribution."
+        "amount": 168,
+        "notes": "Synthetic 2025-10 company pension contribution 2."
       },
       {
-        "id": "demo-pension-001",
+        "id": "demo-pension-2025-11-01",
+        "date": "2025-11-15",
+        "amount": 156,
+        "notes": "Synthetic 2025-11 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-11-02",
+        "date": "2025-11-30",
+        "amount": 171,
+        "notes": "Synthetic 2025-11 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2025-12-01",
+        "date": "2025-12-15",
+        "amount": 159,
+        "notes": "Synthetic 2025-12 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2025-12-02",
+        "date": "2025-12-31",
+        "amount": 174,
+        "notes": "Synthetic 2025-12 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-01-01",
+        "date": "2026-01-15",
+        "amount": 134,
+        "notes": "Synthetic 2026-01 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-01-02",
+        "date": "2026-01-31",
+        "amount": 149,
+        "notes": "Synthetic 2026-01 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-02-01",
+        "date": "2026-02-15",
+        "amount": 137,
+        "notes": "Synthetic 2026-02 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-02-02",
+        "date": "2026-02-28",
+        "amount": 152,
+        "notes": "Synthetic 2026-02 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-03-01",
+        "date": "2026-03-15",
+        "amount": 140,
+        "notes": "Synthetic 2026-03 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-03-02",
+        "date": "2026-03-31",
+        "amount": 155,
+        "notes": "Synthetic 2026-03 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-04-01",
+        "date": "2026-04-15",
+        "amount": 143,
+        "notes": "Synthetic 2026-04 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-04-02",
+        "date": "2026-04-30",
+        "amount": 158,
+        "notes": "Synthetic 2026-04 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-05-01",
+        "date": "2026-05-15",
+        "amount": 146,
+        "notes": "Synthetic 2026-05 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-05-02",
+        "date": "2026-05-31",
+        "amount": 161,
+        "notes": "Synthetic 2026-05 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-06-01",
+        "date": "2026-06-15",
+        "amount": 149,
+        "notes": "Synthetic 2026-06 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-06-02",
+        "date": "2026-06-30",
+        "amount": 164,
+        "notes": "Synthetic 2026-06 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-07-01",
+        "date": "2026-07-15",
+        "amount": 152,
+        "notes": "Synthetic 2026-07 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-07-02",
+        "date": "2026-07-31",
+        "amount": 167,
+        "notes": "Synthetic 2026-07 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-08-01",
+        "date": "2026-08-15",
+        "amount": 155,
+        "notes": "Synthetic 2026-08 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-08-02",
         "date": "2026-08-31",
-        "amount": 300,
-        "notes": "Synthetic company contribution."
+        "amount": 170,
+        "notes": "Synthetic 2026-08 company pension contribution 2."
       },
       {
-        "id": "demo-pension-002",
+        "id": "demo-pension-2026-09-01",
+        "date": "2026-09-15",
+        "amount": 158,
+        "notes": "Synthetic 2026-09 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-09-02",
+        "date": "2026-09-30",
+        "amount": 173,
+        "notes": "Synthetic 2026-09 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-10-01",
+        "date": "2026-10-15",
+        "amount": 161,
+        "notes": "Synthetic 2026-10 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-10-02",
+        "date": "2026-10-31",
+        "amount": 176,
+        "notes": "Synthetic 2026-10 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-11-01",
+        "date": "2026-11-15",
+        "amount": 164,
+        "notes": "Synthetic 2026-11 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-11-02",
         "date": "2026-11-30",
-        "amount": 300,
-        "notes": "Synthetic company contribution."
+        "amount": 179,
+        "notes": "Synthetic 2026-11 company pension contribution 2."
+      },
+      {
+        "id": "demo-pension-2026-12-01",
+        "date": "2026-12-15",
+        "amount": 167,
+        "notes": "Synthetic 2026-12 company pension contribution 1."
+      },
+      {
+        "id": "demo-pension-2026-12-02",
+        "date": "2026-12-31",
+        "amount": 182,
+        "notes": "Synthetic 2026-12 company pension contribution 2."
       }
     ],
     "taxes": [
       {
-        "id": "demo-tax-2024-001",
+        "id": "demo-tax-2024-01-01",
         "taxType": "PAYE / National Insurance",
-        "period": "September 2024",
+        "period": "Payroll 2024-01",
+        "date": "2024-01-19",
+        "amount": 294,
+        "datePaid": "2024-01-17",
+        "notes": "Synthetic 2024-01 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-01-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-01",
+        "date": "2024-01-27",
+        "amount": 183,
+        "datePaid": "2024-01-25",
+        "notes": "Synthetic 2024-01 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-02-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-02",
+        "date": "2024-02-19",
+        "amount": 298,
+        "datePaid": "2024-02-17",
+        "notes": "Synthetic 2024-02 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-02-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-02",
+        "date": "2024-02-27",
+        "amount": 186,
+        "datePaid": "2024-02-25",
+        "notes": "Synthetic 2024-02 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-03-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-03",
+        "date": "2024-03-19",
+        "amount": 302,
+        "datePaid": "2024-03-17",
+        "notes": "Synthetic 2024-03 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-03-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-03",
+        "date": "2024-03-27",
+        "amount": 189,
+        "datePaid": "2024-03-25",
+        "notes": "Synthetic 2024-03 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-04-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-04",
+        "date": "2024-04-19",
+        "amount": 306,
+        "datePaid": "2024-04-17",
+        "notes": "Synthetic 2024-04 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-04-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-04",
+        "date": "2024-04-27",
+        "amount": 192,
+        "datePaid": "2024-04-25",
+        "notes": "Synthetic 2024-04 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-05-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-05",
+        "date": "2024-05-19",
+        "amount": 310,
+        "datePaid": "2024-05-17",
+        "notes": "Synthetic 2024-05 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-05-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-05",
+        "date": "2024-05-27",
+        "amount": 195,
+        "datePaid": "2024-05-25",
+        "notes": "Synthetic 2024-05 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-06-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-06",
+        "date": "2024-06-19",
+        "amount": 314,
+        "datePaid": "2024-06-17",
+        "notes": "Synthetic 2024-06 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-06-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-06",
+        "date": "2024-06-27",
+        "amount": 198,
+        "datePaid": "2024-06-25",
+        "notes": "Synthetic 2024-06 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-07-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-07",
+        "date": "2024-07-19",
+        "amount": 318,
+        "datePaid": "2024-07-17",
+        "notes": "Synthetic 2024-07 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-07-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-07",
+        "date": "2024-07-27",
+        "amount": 201,
+        "datePaid": "2024-07-25",
+        "notes": "Synthetic 2024-07 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-08-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-08",
+        "date": "2024-08-19",
+        "amount": 322,
+        "datePaid": "2024-08-17",
+        "notes": "Synthetic 2024-08 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-08-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-08",
+        "date": "2024-08-27",
+        "amount": 204,
+        "datePaid": "2024-08-25",
+        "notes": "Synthetic 2024-08 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-09-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-09",
+        "date": "2024-09-19",
+        "amount": 326,
+        "datePaid": "2024-09-17",
+        "notes": "Synthetic 2024-09 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-09-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-09",
+        "date": "2024-09-27",
+        "amount": 207,
+        "datePaid": "2024-09-25",
+        "notes": "Synthetic 2024-09 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-10-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-10",
         "date": "2024-10-19",
-        "amount": 365,
+        "amount": 330,
         "datePaid": "2024-10-17",
-        "notes": "Synthetic 2024 paid tax item."
+        "notes": "Synthetic 2024-10 payroll tax entry."
       },
       {
-        "id": "demo-tax-2025-001",
+        "id": "demo-tax-2024-10-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-10",
+        "date": "2024-10-27",
+        "amount": 210,
+        "datePaid": "2024-10-25",
+        "notes": "Synthetic 2024-10 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-11-01",
         "taxType": "PAYE / National Insurance",
-        "period": "September 2025",
+        "period": "Payroll 2024-11",
+        "date": "2024-11-19",
+        "amount": 334,
+        "datePaid": "2024-11-17",
+        "notes": "Synthetic 2024-11 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-11-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-11",
+        "date": "2024-11-27",
+        "amount": 213,
+        "datePaid": "2024-11-25",
+        "notes": "Synthetic 2024-11 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2024-12-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2024-12",
+        "date": "2024-12-19",
+        "amount": 338,
+        "datePaid": "2024-12-17",
+        "notes": "Synthetic 2024-12 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2024-12-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2024-12",
+        "date": "2024-12-27",
+        "amount": 216,
+        "datePaid": "2024-12-25",
+        "notes": "Synthetic 2024-12 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-01-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-01",
+        "date": "2025-01-19",
+        "amount": 314,
+        "datePaid": "2025-01-17",
+        "notes": "Synthetic 2025-01 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-01-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-01",
+        "date": "2025-01-27",
+        "amount": 198,
+        "datePaid": "2025-01-25",
+        "notes": "Synthetic 2025-01 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-02-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-02",
+        "date": "2025-02-19",
+        "amount": 318,
+        "datePaid": "2025-02-17",
+        "notes": "Synthetic 2025-02 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-02-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-02",
+        "date": "2025-02-27",
+        "amount": 201,
+        "datePaid": "2025-02-25",
+        "notes": "Synthetic 2025-02 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-03-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-03",
+        "date": "2025-03-19",
+        "amount": 322,
+        "datePaid": "2025-03-17",
+        "notes": "Synthetic 2025-03 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-03-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-03",
+        "date": "2025-03-27",
+        "amount": 204,
+        "datePaid": "2025-03-25",
+        "notes": "Synthetic 2025-03 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-04-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-04",
+        "date": "2025-04-19",
+        "amount": 326,
+        "datePaid": "2025-04-17",
+        "notes": "Synthetic 2025-04 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-04-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-04",
+        "date": "2025-04-27",
+        "amount": 207,
+        "datePaid": "2025-04-25",
+        "notes": "Synthetic 2025-04 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-05-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-05",
+        "date": "2025-05-19",
+        "amount": 330,
+        "datePaid": "2025-05-17",
+        "notes": "Synthetic 2025-05 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-05-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-05",
+        "date": "2025-05-27",
+        "amount": 210,
+        "datePaid": "2025-05-25",
+        "notes": "Synthetic 2025-05 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-06-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-06",
+        "date": "2025-06-19",
+        "amount": 334,
+        "datePaid": "2025-06-17",
+        "notes": "Synthetic 2025-06 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-06-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-06",
+        "date": "2025-06-27",
+        "amount": 213,
+        "datePaid": "2025-06-25",
+        "notes": "Synthetic 2025-06 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-07-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-07",
+        "date": "2025-07-19",
+        "amount": 338,
+        "datePaid": "2025-07-17",
+        "notes": "Synthetic 2025-07 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-07-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-07",
+        "date": "2025-07-27",
+        "amount": 216,
+        "datePaid": "2025-07-25",
+        "notes": "Synthetic 2025-07 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-08-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-08",
+        "date": "2025-08-19",
+        "amount": 342,
+        "datePaid": "2025-08-17",
+        "notes": "Synthetic 2025-08 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-08-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-08",
+        "date": "2025-08-27",
+        "amount": 219,
+        "datePaid": "2025-08-25",
+        "notes": "Synthetic 2025-08 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-09-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-09",
+        "date": "2025-09-19",
+        "amount": 346,
+        "datePaid": "2025-09-17",
+        "notes": "Synthetic 2025-09 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-09-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-09",
+        "date": "2025-09-27",
+        "amount": 222,
+        "datePaid": "2025-09-25",
+        "notes": "Synthetic 2025-09 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-10-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-10",
         "date": "2025-10-19",
-        "amount": 390,
+        "amount": 350,
         "datePaid": "2025-10-17",
-        "notes": "Synthetic 2025 paid tax item."
+        "notes": "Synthetic 2025-10 payroll tax entry."
       },
       {
-        "id": "demo-tax-001",
-        "taxType": "Corporation Tax",
-        "period": "2025-26",
-        "date": "2027-03-01",
-        "amount": 1250,
-        "datePaid": "",
-        "notes": "Synthetic future tax item."
+        "id": "demo-tax-2025-10-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-10",
+        "date": "2025-10-27",
+        "amount": 225,
+        "datePaid": "2025-10-25",
+        "notes": "Synthetic 2025-10 tax reserve entry."
       },
       {
-        "id": "demo-tax-002",
+        "id": "demo-tax-2025-11-01",
         "taxType": "PAYE / National Insurance",
-        "period": "November 2026",
-        "date": "2026-12-19",
-        "amount": 410,
-        "datePaid": "",
-        "notes": "Synthetic unpaid tax item."
+        "period": "Payroll 2025-11",
+        "date": "2025-11-19",
+        "amount": 354,
+        "datePaid": "2025-11-17",
+        "notes": "Synthetic 2025-11 payroll tax entry."
       },
       {
-        "id": "demo-tax-003",
-        "taxType": "Self Assessment",
-        "period": "2024-25",
-        "date": "2026-01-31",
-        "amount": 290,
-        "datePaid": "2026-01-29",
-        "notes": "Synthetic paid tax item."
+        "id": "demo-tax-2025-11-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-11",
+        "date": "2025-11-27",
+        "amount": 228,
+        "datePaid": "2025-11-25",
+        "notes": "Synthetic 2025-11 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2025-12-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2025-12",
+        "date": "2025-12-19",
+        "amount": 358,
+        "datePaid": "2025-12-17",
+        "notes": "Synthetic 2025-12 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2025-12-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2025-12",
+        "date": "2025-12-27",
+        "amount": 231,
+        "datePaid": "2025-12-25",
+        "notes": "Synthetic 2025-12 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-01-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-01",
+        "date": "2026-01-19",
+        "amount": 334,
+        "datePaid": "2026-01-17",
+        "notes": "Synthetic 2026-01 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-01-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-01",
+        "date": "2026-01-27",
+        "amount": 213,
+        "datePaid": "2026-01-25",
+        "notes": "Synthetic 2026-01 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-02-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-02",
+        "date": "2026-02-19",
+        "amount": 338,
+        "datePaid": "2026-02-17",
+        "notes": "Synthetic 2026-02 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-02-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-02",
+        "date": "2026-02-27",
+        "amount": 216,
+        "datePaid": "2026-02-25",
+        "notes": "Synthetic 2026-02 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-03-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-03",
+        "date": "2026-03-19",
+        "amount": 342,
+        "datePaid": "2026-03-17",
+        "notes": "Synthetic 2026-03 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-03-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-03",
+        "date": "2026-03-27",
+        "amount": 219,
+        "datePaid": "2026-03-25",
+        "notes": "Synthetic 2026-03 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-04-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-04",
+        "date": "2026-04-19",
+        "amount": 346,
+        "datePaid": "2026-04-17",
+        "notes": "Synthetic 2026-04 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-04-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-04",
+        "date": "2026-04-27",
+        "amount": 222,
+        "datePaid": "2026-04-25",
+        "notes": "Synthetic 2026-04 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-05-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-05",
+        "date": "2026-05-19",
+        "amount": 350,
+        "datePaid": "2026-05-17",
+        "notes": "Synthetic 2026-05 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-05-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-05",
+        "date": "2026-05-27",
+        "amount": 225,
+        "datePaid": "2026-05-25",
+        "notes": "Synthetic 2026-05 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-06-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-06",
+        "date": "2026-06-19",
+        "amount": 354,
+        "datePaid": "2026-06-17",
+        "notes": "Synthetic 2026-06 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-06-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-06",
+        "date": "2026-06-27",
+        "amount": 228,
+        "datePaid": "2026-06-25",
+        "notes": "Synthetic 2026-06 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-07-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-07",
+        "date": "2026-07-19",
+        "amount": 358,
+        "datePaid": "2026-07-17",
+        "notes": "Synthetic 2026-07 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-07-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-07",
+        "date": "2026-07-27",
+        "amount": 231,
+        "datePaid": "2026-07-25",
+        "notes": "Synthetic 2026-07 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-08-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-08",
+        "date": "2026-08-19",
+        "amount": 362,
+        "datePaid": "2026-08-17",
+        "notes": "Synthetic 2026-08 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-08-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-08",
+        "date": "2026-08-27",
+        "amount": 234,
+        "datePaid": "2026-08-25",
+        "notes": "Synthetic 2026-08 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-09-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-09",
+        "date": "2026-09-19",
+        "amount": 366,
+        "datePaid": "2026-09-17",
+        "notes": "Synthetic 2026-09 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-09-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-09",
+        "date": "2026-09-27",
+        "amount": 237,
+        "datePaid": "2026-09-25",
+        "notes": "Synthetic 2026-09 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-10-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-10",
+        "date": "2026-10-19",
+        "amount": 370,
+        "datePaid": "2026-10-17",
+        "notes": "Synthetic 2026-10 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-10-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-10",
+        "date": "2026-10-27",
+        "amount": 240,
+        "datePaid": "2026-10-25",
+        "notes": "Synthetic 2026-10 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-11-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-11",
+        "date": "2026-11-19",
+        "amount": 374,
+        "datePaid": "",
+        "notes": "Synthetic 2026-11 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-11-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-11",
+        "date": "2026-11-27",
+        "amount": 243,
+        "datePaid": "",
+        "notes": "Synthetic 2026-11 tax reserve entry."
+      },
+      {
+        "id": "demo-tax-2026-12-01",
+        "taxType": "PAYE / National Insurance",
+        "period": "Payroll 2026-12",
+        "date": "2026-12-19",
+        "amount": 378,
+        "datePaid": "",
+        "notes": "Synthetic 2026-12 payroll tax entry."
+      },
+      {
+        "id": "demo-tax-2026-12-02",
+        "taxType": "Other tax",
+        "period": "Tax reserve 2026-12",
+        "date": "2026-12-27",
+        "amount": 246,
+        "datePaid": "",
+        "notes": "Synthetic 2026-12 tax reserve entry."
       }
     ]
   }

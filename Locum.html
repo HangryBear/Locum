@@ -30,6 +30,9 @@
     body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 14px; }
     #browserWarning { display: none; padding: 12px 20px; background: #fff1e7; border-bottom: 1px solid #edc9ae; color: #633b20; text-align: center; font-size: 12px; line-height: 1.5; }
     html.browser-test #browserWarning { display: block; }
+    #loadDemoData { display: none; }
+    html.browser-test #loadDemoData { display: inline-flex; }
+    .browser-warning-content { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .app { min-height: 100vh; }
@@ -232,7 +235,7 @@
   </style>
 </head>
 <body>
-  <aside id="browserWarning" role="alert"><strong>Browser testing only:</strong> This copy saves data in this browser, separately from the installed app. Browser data may be cleared and does not have automatic recovery backups. Do not use real account records here; use the installed Windows app for normal use.</aside>
+  <aside id="browserWarning" role="alert"><div class="browser-warning-content"><span><strong>Browser testing only:</strong> This copy saves data in this browser, separately from the installed app. Browser data may be cleared and does not have automatic recovery backups. Do not use real account records here; use the installed Windows app for normal use.</span><button class="button primary" id="loadDemoData" type="button">Load demo data</button></div></aside>
   <div class="app">
     <div class="shell layout">
       <aside class="sidebar">
@@ -277,7 +280,7 @@
       "use strict";
       const isBrowserTest = !window.accountsStorage;
       const BROWSER_STATE_KEY = "locum.testing.accounts.v1";
-      const APP_VERSION = "1.3.1";
+      const APP_VERSION = "1.3.2";
       const CURRENCY_CODES = ["GBP", "EUR", "USD", "CAD", "AUD", "NZD", "CHF", "JPY", "CNY", "INR", "SGD", "HKD", "ZAR", "AED", "SEK", "NOK", "DKK", "PLN", "BRL"];
       const COUNTRY_SUGGESTIONS = ["Scotland", "England", "Wales", "Northern Ireland", "Ireland", "United States", "Canada", "Australia", "New Zealand"];
       const initialState = {
@@ -987,28 +990,29 @@
           ? `Latest recovery copy: ${esc(latestBackup)} · ${desktopStorageInfo.backupCount} saved.`
           : "A recovery copy is created with each saved change.";
         return `${pageHead("Settings & backups", "Manage your company details and protect your records.")}
+          <div class="notice neutral" style="margin-bottom:15px">Saved JSON backups preserve all account records and settings. ODS exports include one sheet per workspace, including Settings & backups, and exclude Overview and Tax.</div>
           <div class="settings-grid"><div>
-            <section class="card setting-section"><h2>Company settings</h2><p class="setting-intro">Set your company details, country, currency and accounting period. These settings are included in JSON backups and spreadsheet exports.</p>
+            <section class="card setting-section"><h2>Company settings</h2><p class="setting-intro">Set your company details, country, currency and accounting period.</p>
               <div class="setting-row"><div><strong>Currency</strong><small>Used for amounts and exports. Changing currency does not convert existing values.</small></div><label class="field"><select class="select" id="currencyInput" aria-label="Currency">${currencyOptions}</select></label></div>
               <div class="setting-row"><div><strong>Country</strong><small>Tax calculations currently require Scotland and GBP.</small></div><label class="field"><input id="countryInput" type="text" list="countrySuggestions" value="${esc(state.settings.country)}" aria-label="Country" autocomplete="country-name"><datalist id="countrySuggestions">${countrySuggestions}</datalist></label></div>
               ${canCalculateTaxEstimates() ? "" : `<div class="notice neutral">${esc(taxCalculationNotice())} Manual tax tracking and all other features continue to work.</div>`}
-              <div class="setting-row"><div><strong>Company name</strong><small>Included in your exported records.</small></div><label class="field"><input id="companyNameInput" type="text" value="${esc(state.settings.companyName)}" aria-label="Company name"></label></div>
-              <div class="setting-row"><div><strong>Company number</strong><small>Included in your exported records.</small></div><label class="field"><input id="companyNumberInput" type="text" value="${esc(state.settings.companyNumber)}" aria-label="Company number"></label></div>
+              <div class="setting-row"><div><strong>Company name</strong></div><label class="field"><input id="companyNameInput" type="text" value="${esc(state.settings.companyName)}" aria-label="Company name"></label></div>
+              <div class="setting-row"><div><strong>Company number</strong></div><label class="field"><input id="companyNumberInput" type="text" value="${esc(state.settings.companyNumber)}" aria-label="Company number"></label></div>
               <div class="setting-row"><div><strong>Accounting year starts</strong><small>${currentYear}: ${dateText(accountingPeriod[0])} to ${dateText(accountingPeriod[1])}</small></div><div style="display:flex;gap:8px;align-items:center"><select class="select" id="accountingStartMonth" aria-label="Accounting year start month">${monthOptions}</select><input id="accountingStartDay" type="number" min="1" max="${new Date(2001, Number(state.settings.accountingYearStartMonth), 0).getDate()}" value="${Number(state.settings.accountingYearStartDay)}" aria-label="Accounting year start day"></div></div>
               <div class="setting-row"><div><strong>Home address</strong><small>Used as the route origin when looking up work mileage.</small></div><label class="field"><input id="homeAddressInput" type="text" value="${esc(state.settings.homeAddress || "")}" aria-label="Home address" autocomplete="street-address"></label></div>
             </section>
-            <section class="card setting-section"><h2>${isBrowserTest ? "Browser testing data" : "Automatic local file backup"}</h2><p class="setting-intro">${isBrowserTest ? "Testing changes are saved in this browser only. They are separate from the installed app and may be cleared by the browser. Export a JSON copy to keep test data or import the demo-data.json file." : "Every saved change is written to a local JSON file and a full timestamped recovery copy. All recovery copies are kept. This folder is inside Documents; if Documents is OneDrive-backed, OneDrive may sync the files."}</p>
+            <section class="card setting-section"><h2>${isBrowserTest ? "Browser testing data" : "Automatic local file backup"}</h2><p class="setting-intro">${isBrowserTest ? "Testing changes are saved in this browser only. They are separate from the installed app and may be cleared by the browser." : "Every saved change is written to a local JSON file and a full timestamped recovery copy. The 20 newest automatic recovery copies are kept. This folder is inside Documents; if Documents is OneDrive-backed, OneDrive may sync the files."}</p>
               <div class="notice neutral">${isBrowserTest ? "Storage: this browser only · testing data" : `Data folder: ${esc(desktopStorageInfo?.dataDirectory || "Documents\\Locum")}`}<br>${latestText}</div>
               <div class="backup-buttons" style="margin-top:14px">${isBrowserTest ? `<button class="button" id="exportJsonBackup">⇩ Export JSON backup</button>` : `<button class="button" id="openDataFolder">Open data folder</button>`}<button class="button" id="retrySave" ${saveFailure && !storageLoadFailed ? "" : "hidden"}>Retry saving changes</button><button class="button" id="restoreBackup">⇧ Import / restore JSON backup</button><input class="file-input" id="restoreSettingsFile" type="file" accept=".json,application/json"></div>
             </section>
           </div><div>
-            <section class="card setting-section"><h2>Export your records</h2><p class="setting-intro">Download income, expenses, dividends and pension as separate sheets in an OpenDocument spreadsheet (.ods). Dates use UK day/month/year format.</p>
+            <section class="card setting-section"><h2>Export your records</h2>
               <button class="button primary" id="exportSettings">⇩ Export .ods spreadsheet</button>
             </section>
             <section class="card setting-section"><h2>Application version</h2><p class="setting-intro">${isBrowserTest ? "Testing" : "Installed"} version <strong>${APP_VERSION}</strong>. Releases use semantic versioning: patch updates increment the final number (for example 1.1.2), feature releases increment the middle number.</p></section>
             <section class="card setting-section"><h2>Important notes</h2>
               <div class="notice">${isBrowserTest ? "This browser testing mode is for trying the interface with synthetic or other non-sensitive data. Use the installed app for normal accounts work." : "On first launch, import an existing JSON backup if you have one. Otherwise, the installed app starts with an empty accounts file."}</div>
-              <div class="notice neutral">${isBrowserTest ? "Browser testing data is not stored in Documents and has no automatic recovery copies." : "The live JSON file and all automatic recovery copies are in the folder shown here. Keep enough free disk space because backups are never automatically deleted."}</div>
+              <div class="notice neutral">${isBrowserTest ? "Browser testing data is not stored in Documents and has no automatic recovery copies." : "The live JSON file and automatic recovery copies are in the folder shown here. The 20 newest copies are retained, and older copies are deleted as new backups are created."}</div>
               <div class="notice neutral">Tax calculations currently require Scotland and GBP. For other countries or currencies, manual tax tracking remains available and all other features continue to work. Confirm estimates with HMRC or an accountant.</div>
             </section>
           </div></div>`;
@@ -1120,6 +1124,8 @@
         });
         const exportSettings = document.getElementById("exportSettings");
         if (exportSettings) exportSettings.addEventListener("click", exportWorkbook);
+        const loadDemoDataButton = document.getElementById("loadDemoData");
+        if (loadDemoDataButton && isBrowserTest) loadDemoDataButton.addEventListener("click", loadDemoData);
         const exportJsonBackup = document.getElementById("exportJsonBackup");
         if (exportJsonBackup) exportJsonBackup.addEventListener("click", exportJsonBackupFile);
         const restoreBackup = document.getElementById("restoreBackup");
@@ -1271,6 +1277,43 @@
         render();
         if (saved) showToast("Entry deleted.");
       }
+      async function replaceImportedData(candidate, confirmation, successMessage) {
+        if (!validState(candidate)) throw new Error("This file is not a supported dashboard backup.");
+        if (!confirm(confirmation)) return;
+        if (!storageLoadFailed && !await saveData()) throw new Error("The current records could not be safely saved, so the restore was cancelled.");
+        if (!Array.isArray(candidate.salary)) candidate.salary = [];
+        if (!Array.isArray(candidate.taxes)) candidate.taxes = [];
+        delete candidate.priorYear;
+        delete candidate.settings.target;
+        const currentState = state;
+        const previousLoadFailure = storageLoadFailed;
+        state = candidate;
+        storageLoadFailed = false;
+        lastSavedState = null;
+        saveFailure = "";
+        if (!await saveData()) {
+          state = currentState;
+          storageLoadFailed = previousLoadFailure;
+          render();
+          return;
+        }
+        render();
+        showToast(successMessage);
+      }
+      async function loadDemoData() {
+        try {
+          const response = await fetch(new URL("demo-data.json", window.location.href));
+          if (!response.ok) throw new Error(`Could not fetch demo data (${response.status} ${response.statusText}).`);
+          const parsed = await response.json();
+          await replaceImportedData(
+            parsed.data || parsed,
+            "Replace the current browser testing data with the demo data? Export a JSON copy first if you want to keep it.",
+            "Demo data loaded."
+          );
+        } catch (error) {
+          showToast(`Could not load demo data: ${error.message}. Make sure demo-data.json is available beside Locum.html.`, true);
+        }
+      }
       async function restoreFromFile(file, input) {
         if (!file) return;
         const reader = new FileReader();
@@ -1279,30 +1322,10 @@
           try {
             const parsed = JSON.parse(String(reader.result));
             const candidate = parsed.data || parsed;
-            if (!validState(candidate)) throw new Error("This file is not a supported dashboard backup.");
             const confirmation = isBrowserTest
               ? "Replace the current browser testing data with this backup? Export a JSON copy first if you want to keep the current test data."
               : "Replace the current desktop records with this backup? A recovery copy of your current data will be kept.";
-            if (!confirm(confirmation)) return;
-            if (!storageLoadFailed && !await saveData()) throw new Error("The current records could not be safely saved, so the restore was cancelled.");
-            if (!Array.isArray(candidate.salary)) candidate.salary = [];
-            if (!Array.isArray(candidate.taxes)) candidate.taxes = [];
-            delete candidate.priorYear;
-            delete candidate.settings.target;
-            const currentState = state;
-            const previousLoadFailure = storageLoadFailed;
-            state = candidate;
-            storageLoadFailed = false;
-            lastSavedState = null;
-            saveFailure = "";
-            if (!await saveData()) {
-              state = currentState;
-              storageLoadFailed = previousLoadFailure;
-              render();
-              return;
-            }
-            render();
-            showToast("Backup restored.");
+            await replaceImportedData(candidate, confirmation, "Backup restored.");
           } catch (error) {
             showToast(error.message || "The backup file could not be restored.", true);
           } finally {
@@ -1394,24 +1417,35 @@
       }
       function exportWorkbook() {
         const [accountingPeriodStart, accountingPeriodEnd] = yearBounds();
-        const accountingStartMonth = Number(state.settings.accountingYearStartMonth);
-        const accountingStartMonthName = new Intl.DateTimeFormat("en-GB", { month: "long" }).format(new Date(2001, accountingStartMonth - 1, 1));
-        const companyRows = [
-          ["Company details", "Value"],
-          ["Company name", state.settings.companyName],
-          ["Company number", state.settings.companyNumber],
-          ["Country", state.settings.country],
-          ["Currency", state.settings.currency],
-          ["Accounting year", currentYear],
-          ["Accounting year starts", `${state.settings.accountingYearStartDay} ${accountingStartMonthName}`],
+        const settingsRows = [
+          ["Setting", "Value"],
+          ...Object.entries(state.settings).map(([key, value]) => [key, value && typeof value === "object" ? JSON.stringify(value) : value ?? ""]),
+          ["Current accounting year", currentYear],
           ["Accounting period start", [accountingPeriodStart, "Date"]],
-          ["Accounting period end", [accountingPeriodEnd, "Date"]]
+          ["Accounting period end", [accountingPeriodEnd, "Date"]],
+          ["Backup storage", desktopStorageInfo?.dataDirectory || (isBrowserTest ? "This browser only" : "Documents\\Locum")],
+          ["Automatic recovery copies", desktopStorageInfo?.backupCount ?? 0],
+          ["Latest recovery copy", desktopStorageInfo?.latestBackup || ""]
         ];
         const amountLabel = `Amount (${currencySymbol()})`;
         const incomeRows = [["Date worked","Client / location","Workplace address","Return mileage (miles)","Invoice number",amountLabel,"Date sent","Date paid","Status","Notes"]];
         state.income.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => incomeRows.push([
           [item.date, "Date"], item.client || "", item.workplaceAddress || "", [item.mileage || 0, "Number"], item.invoice || "", [item.amount, "Number", "Currency"], [item.sent, "Date"], [item.paid, "Date"], item.paid ? "Paid" : "Unpaid", item.notes || ""
         ]));
+        const clientSummary = new Map();
+        for (const item of state.income.filter(item => withinYear(item.date) && !isFutureWork(item))) {
+          const name = String(item.client || "").split(",")[0].trim() || "Client not entered";
+          const key = name.toLocaleLowerCase("en-GB");
+          const summary = clientSummary.get(key) || { name, days: 0, mileage: 0 };
+          summary.days++;
+          summary.mileage += Number(item.mileage) || 0;
+          clientSummary.set(key, summary);
+        }
+        const clientRows = [["Client","Work days","Return mileage (miles)"],
+          ...[...clientSummary.values()]
+            .sort((a,b) => b.days - a.days || a.name.localeCompare(b.name, "en-GB"))
+            .map(client => [client.name, [client.days, "Number"], [client.mileage, "Number"]])
+        ];
         const expenseRows = [["Date","Description","Category",amountLabel,"Tax treatment","Notes"]];
         state.expenses.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => expenseRows.push([[item.date,"Date"],item.description || "",item.category || "",[item.amount,"Number","Currency"],item.taxTreatment || "Needs review",item.notes || ""]));
         const dividendRows = [["Date",amountLabel,"Notes"]];
@@ -1420,10 +1454,6 @@
         state.salary.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => salaryRows.push([[item.date,"Date"],[item.amount,"Number","Currency"],item.notes || ""]));
         const pensionRows = [["Date",amountLabel,"Notes"]];
         state.pension.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => pensionRows.push([[item.date,"Date"],[item.amount,"Number","Currency"],item.notes || ""]));
-        const taxRows = [["Tax type","Tax period","Payment due date",`Amount due (${currencySymbol()})`,"Date paid","Status","Reference / notes"]];
-        state.taxes.slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(item => taxRows.push([
-          item.taxType || "Other tax", item.period || "", [item.date,"Date"], [item.amount,"Number","Currency"], [item.datePaid,"Date"], taxStatus(item).label, item.notes || ""
-        ]));
         const currencyDecimals = new Intl.NumberFormat("en-GB", { style: "currency", currency: state.settings.currency }).resolvedOptions().maximumFractionDigits;
         const content = `<?xml version="1.0" encoding="UTF-8"?>
           <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3">
@@ -1434,7 +1464,7 @@
             <style:style style:name="ce2" style:family="table-cell" style:data-style-name="NDate"/>
             <style:style style:name="ceHeader" style:family="table-cell"><style:text-properties fo:font-weight="bold"/></style:style>
           </office:automatic-styles>
-          <office:body><office:spreadsheet>${odsSheet("Company",companyRows)}${odsSheet("Income",incomeRows)}${odsSheet("Expenses",expenseRows)}${odsSheet("Salary",salaryRows)}${odsSheet("Dividends",dividendRows)}${odsSheet("Pension",pensionRows)}${odsSheet("Tax",taxRows)}</office:spreadsheet></office:body>
+          <office:body><office:spreadsheet>${odsSheet("Income & invoices",incomeRows)}${odsSheet("Client summary",clientRows)}${odsSheet("Expenses",expenseRows)}${odsSheet("Salary",salaryRows)}${odsSheet("Dividends",dividendRows)}${odsSheet("Pension",pensionRows)}${odsSheet("Settings & backups",settingsRows)}</office:spreadsheet></office:body>
           </office:document-content>`;
         const manifest = `<?xml version="1.0" encoding="UTF-8"?>
           <manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">
@@ -1455,7 +1485,16 @@
         showToast("OpenDocument spreadsheet (.ods) exported.");
       }
       function exportJsonBackupFile() {
-        const backup = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const backup = new Blob([JSON.stringify({
+          app: "Locum",
+          exportedAt: new Date().toISOString(),
+          data: state,
+          backups: {
+            dataDirectory: desktopStorageInfo?.dataDirectory || null,
+            count: desktopStorageInfo?.backupCount ?? 0,
+            latest: desktopStorageInfo?.latestBackup || null
+          }
+        }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(backup);
         const link = document.createElement("a");
         link.href = url;

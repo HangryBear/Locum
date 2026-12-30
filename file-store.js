@@ -4,6 +4,25 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 
+const MAX_AUTOMATIC_BACKUPS = 20;
+let lastBackupTimestamp = 0;
+
+function backupTimestamp() {
+  lastBackupTimestamp = Math.max(Date.now(), lastBackupTimestamp + 1);
+  return new Date(lastBackupTimestamp).toISOString().replace(/[:.]/g, "-");
+}
+
+async function pruneBackups(backupDirectory) {
+  const backups = (await fs.readdir(backupDirectory))
+    .filter(name => name.endsWith(".json"))
+    .sort()
+    .reverse();
+
+  for (const name of backups.slice(MAX_AUTOMATIC_BACKUPS)) {
+    await fs.unlink(path.join(backupDirectory, name));
+  }
+}
+
 function isValidState(value) {
   return Boolean(
     value &&
@@ -115,17 +134,16 @@ async function saveState(dataDirectory, state) {
     }
     if (isValidState(previousState)) {
       if (JSON.stringify(previousState) === JSON.stringify(normalizedState)) {
+        await pruneBackups(backupDirectory);
         return { saved: false, dataPath, backupDirectory };
       }
     } else {
-      const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-      const damagedPath = path.join(backupDirectory, `accounts-unreadable-${timestamp}-${crypto.randomUUID()}.txt`);
+      const damagedPath = path.join(backupDirectory, `accounts-unreadable-${backupTimestamp()}-${crypto.randomUUID()}.txt`);
       await atomicWrite(damagedPath, previousSerialized);
     }
   }
 
-  const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const backupPath = path.join(backupDirectory, `accounts-${timestamp}-${crypto.randomUUID()}.json`);
+  const backupPath = path.join(backupDirectory, `accounts-${backupTimestamp()}-${crypto.randomUUID()}.json`);
   const backupPayload = JSON.stringify({
     app: "Locum",
     exportedAt: new Date().toISOString(),
@@ -134,6 +152,7 @@ async function saveState(dataDirectory, state) {
 
   await atomicWrite(backupPath, backupPayload);
   await atomicWrite(dataPath, serialized);
+  await pruneBackups(backupDirectory);
   return { saved: true, dataPath, backupDirectory, backupPath };
 }
 

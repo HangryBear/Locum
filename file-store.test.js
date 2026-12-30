@@ -18,7 +18,10 @@ function sampleState() {
       companyName: "Example Company Ltd",
       companyNumber: "SC123456",
       accountingYearStartMonth: 8,
-      accountingYearStartDay: 1
+      accountingYearStartDay: 1,
+      homeAddress: "1 Example Street",
+      clientRoutes: { "example client": { workplaceAddress: "Example Clinic", oneWayMiles: 12.5 } },
+      taxInputs: { "2026-27": { salary: 18000, personalPension: 1200 } }
     },
     income: [{ id: "income-1", date: "2026-08-05", amount: 400 }],
     expenses: [],
@@ -26,6 +29,18 @@ function sampleState() {
     dividends: [],
     pension: []
   };
+}
+
+function functionSource(source, name) {
+  const start = source.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `Missing ${name} function`);
+  const openingBrace = source.indexOf("{", start);
+  let depth = 0;
+  for (let index = openingBrace; index < source.length; index++) {
+    if (source[index] === "{") depth++;
+    if (source[index] === "}" && --depth === 0) return source.slice(start, index + 1);
+  }
+  assert.fail(`Unclosed ${name} function`);
 }
 
 async function withTempDirectory(run) {
@@ -65,6 +80,8 @@ test("each changed save writes the live file and a complete backup", async () =>
       )
     );
     assert.deepEqual(backups.map(item => item.data.settings.companyName).sort(), ["Example Company Ltd", "Second Example Ltd"]);
+    assert.deepEqual(backups[0].data.settings.clientRoutes, second.settings.clientRoutes);
+    assert.deepEqual(backups[0].data.settings.taxInputs, second.settings.taxInputs);
   });
 });
 
@@ -74,6 +91,32 @@ test("unchanged data does not create a duplicate recovery copy", async () => {
     await saveState(directory, state);
     assert.equal((await saveState(directory, state)).saved, false);
     assert.equal((await storageInfo(directory)).backupCount, 1);
+  });
+});
+
+test("saves retain only the 20 newest automatic backups", async () => {
+  await withTempDirectory(async directory => {
+    const backupDirectory = path.join(directory, "Backups");
+    await fs.mkdir(backupDirectory, { recursive: true });
+    const recoveryNote = path.join(backupDirectory, "accounts-unreadable-older.txt");
+    await fs.writeFile(recoveryNote, "kept separately from automatic JSON backups", "utf8");
+
+    for (let index = 0; index < 25; index++) {
+      const state = sampleState();
+      state.settings.companyName = `Synthetic Company ${String(index).padStart(2, "0")}`;
+      await saveState(directory, state);
+    }
+
+    const backups = (await fs.readdir(backupDirectory)).filter(name => name.endsWith(".json")).sort();
+    assert.equal(backups.length, 20);
+    const companies = await Promise.all(backups.map(async name => {
+      const backup = JSON.parse(await fs.readFile(path.join(backupDirectory, name), "utf8"));
+      return backup.data.settings.companyName;
+    }));
+    assert.deepEqual(companies, Array.from({ length: 20 }, (_, index) =>
+      `Synthetic Company ${String(index + 5).padStart(2, "0")}`
+    ));
+    assert.equal(await fs.readFile(recoveryNote, "utf8"), "kept separately from automatic JSON backups");
   });
 });
 
@@ -89,14 +132,36 @@ test("backup parser accepts wrapped and plain dashboard JSON", () => {
   assert.throws(() => parseBackup(JSON.stringify({ version: 99 })), /supported accounts dashboard backup/);
 });
 
-test("synthetic demo data covers each register from 2024 through 2026", async () => {
-  const demo = parseBackup(await fs.readFile(path.join(__dirname, "demo-data.json"), "utf8"));
+test("synthetic demo data has multiple records per month in every register from 2024 through 2026", async () => {
+  const contents = JSON.parse(await fs.readFile(path.join(__dirname, "demo-data.json"), "utf8"));
+  const demo = parseBackup(JSON.stringify(contents));
   for (const key of ["income", "expenses", "salary", "dividends", "pension", "taxes"]) {
-    const years = new Set(demo[key].map(item => item.date.slice(0, 4)));
-    for (const year of ["2024", "2025", "2026"]) {
-      assert.ok(years.has(year), `${key} is missing demo records for ${year}`);
+    const countsByMonth = new Map();
+    for (const item of demo[key]) {
+      const month = item.date.slice(0, 7);
+      countsByMonth.set(month, (countsByMonth.get(month) || 0) + 1);
+    }
+    for (let year = 2024; year <= 2026; year++) {
+      for (let month = 1; month <= 12; month++) {
+        const monthKey = `${year}-${String(month).padStart(2, "0")}`;
+        assert.ok(countsByMonth.get(monthKey) >= 2, `${key} has fewer than two demo records for ${monthKey}`);
+      }
     }
   }
+  const exportedMonth = contents.exportedAt.slice(0, 7);
+  const exportYear = Number(exportedMonth.slice(0, 4));
+  const exportMonth = Number(exportedMonth.slice(5, 7));
+  for (let offset = 1; offset <= 3; offset++) {
+    const futureDate = new Date(Date.UTC(exportYear, exportMonth - 1 + offset, 1));
+    const monthKey = `${futureDate.getUTCFullYear()}-${String(futureDate.getUTCMonth() + 1).padStart(2, "0")}`;
+    const futureEntries = demo.income.filter(item => item.date.startsWith(monthKey) && item.date > contents.exportedAt.slice(0, 10));
+    assert.ok(
+      futureEntries.length >= 2,
+      `income has fewer than two future work entries for ${monthKey}`
+    );
+    assert.ok(futureEntries.every(item => !item.sent && !item.paid), `${monthKey} future work should not be invoiced or paid yet`);
+  }
+  assert.ok(demo.income.every(item => item.date > contents.exportedAt.slice(0, 10) || !item.paid || item.paid <= contents.exportedAt.slice(0, 10)));
 });
 
 test("legacy version-1 JSON keeps existing records when settings fields are absent", async () => {
@@ -149,11 +214,88 @@ test("the app source does not bundle account records", async () => {
   assert.doesNotMatch(dashboard, /Annual income target|targetInput/);
 });
 
-test("the dashboard is unavailable outside Electron and has no browser storage fallback", async () => {
+test("the dashboard exposes a warning-marked browser testing mode with separate local persistence", async () => {
   const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
-  assert.match(dashboard, /if \(!window\.accountsStorage\) return;/);
-  assert.match(dashboard, /Install Locum for Windows/);
-  assert.doesNotMatch(dashboard, /\blocalStorage\b/);
+  assert.match(dashboard, /classList\.add\(window\.accountsStorage \? "electron-app" : "browser-test"\)/);
+  assert.match(dashboard, /Browser testing only:[\s\S]*Do not use real account records here/);
+  assert.match(dashboard, /const isBrowserTest = !window\.accountsStorage;/);
+  assert.match(dashboard, /localStorage\.getItem\(BROWSER_STATE_KEY\)/);
+  assert.match(dashboard, /localStorage\.setItem\(BROWSER_STATE_KEY, serialized\)/);
+  assert.match(dashboard, /function exportJsonBackupFile\(\)/);
+  assert.match(dashboard, /<aside id="browserWarning"[^>]*>[\s\S]*<button class="button primary" id="loadDemoData" type="button">Load demo data<\/button>/);
+  assert.match(dashboard, /html\.browser-test #loadDemoData \{ display: inline-flex; \}/);
+  assert.match(dashboard, /#loadDemoData \{ display: none; \}/);
+  assert.match(dashboard, /fetch\(new URL\("demo-data\.json", window\.location\.href\)\)/);
+  assert.match(dashboard, /loadDemoDataButton && isBrowserTest/);
+  assert.doesNotMatch(dashboard, /if \(!window\.accountsStorage\) return;/);
+});
+
+test("ODS export contains one sheet per requested workspace and all settings and backup details", async () => {
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  const sheets = [];
+  const context = {
+    state: sampleState(),
+    currentYear: "2026-27",
+    isBrowserTest: false,
+    desktopStorageInfo: { dataDirectory: "Documents\\Locum", backupCount: 7, latestBackup: "accounts-latest.json" },
+    yearBounds: () => ["2026-08-01", "2027-07-31"],
+    currencySymbol: () => "£",
+    withinYear: date => date >= "2026-08-01" && date <= "2027-07-31",
+    isFutureWork: item => item.date > "2026-12-30",
+    odsSheet: (name, rows) => {
+      sheets.push({ name, rows });
+      return "";
+    },
+    zipStored: () => ({}),
+    esc: value => String(value),
+    URL: { createObjectURL: () => "blob:test", revokeObjectURL() {} },
+    document: { createElement: () => ({ click() {} }) },
+    setTimeout() {},
+    showToast() {}
+  };
+  vm.runInNewContext(`${functionSource(dashboard, "exportWorkbook")}\nexportWorkbook();`, context);
+
+  const exportedSheets = JSON.parse(JSON.stringify(sheets));
+  assert.deepEqual(exportedSheets.map(sheet => sheet.name), [
+    "Income & invoices", "Client summary", "Expenses", "Salary", "Dividends", "Pension", "Settings & backups"
+  ]);
+  const settingsRows = exportedSheets.find(sheet => sheet.name === "Settings & backups").rows;
+  assert.deepEqual(settingsRows.find(([key]) => key === "clientRoutes")[1], JSON.stringify(context.state.settings.clientRoutes));
+  assert.deepEqual(settingsRows.find(([key]) => key === "taxInputs")[1], JSON.stringify(context.state.settings.taxInputs));
+  assert.equal(settingsRows.find(([key]) => key === "Backup storage")[1], "Documents\\Locum");
+  assert.equal(settingsRows.find(([key]) => key === "Automatic recovery copies")[1], 7);
+  assert.equal(settingsRows.find(([key]) => key === "Latest recovery copy")[1], "accounts-latest.json");
+});
+
+test("JSON export includes the full saved state and backup metadata", async () => {
+  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  let exported;
+  class CapturedBlob {
+    constructor(parts) { this.parts = parts; }
+  }
+  const context = {
+    state: sampleState(),
+    desktopStorageInfo: { dataDirectory: "Documents\\Locum", backupCount: 4, latestBackup: "accounts-latest.json" },
+    Blob: CapturedBlob,
+    URL: {
+      createObjectURL: blob => {
+        exported = JSON.parse(blob.parts[0]);
+        return "blob:test";
+      },
+      revokeObjectURL() {}
+    },
+    document: { createElement: () => ({ click() {} }) },
+    setTimeout() {},
+    showToast() {}
+  };
+  vm.runInNewContext(`${functionSource(dashboard, "exportJsonBackupFile")}\nexportJsonBackupFile();`, context);
+  assert.equal(exported.app, "Locum");
+  assert.deepEqual(exported.data.settings, context.state.settings);
+  assert.deepEqual(exported.backups, {
+    dataDirectory: "Documents\\Locum",
+    count: 4,
+    latest: "accounts-latest.json"
+  });
 });
 
 test("currency formatting and tax estimates follow the saved settings", async () => {
