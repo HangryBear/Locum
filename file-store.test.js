@@ -43,6 +43,25 @@ function functionSource(source, name) {
   assert.fail(`Unclosed ${name} function`);
 }
 
+function createExportModule(source, context) {
+  const sandbox = { ...context, window: {} };
+  vm.runInNewContext(source, sandbox);
+  return sandbox.window.LocumExports.createExportModule({
+    getState: () => context.state,
+    getCurrentYear: () => context.currentYear,
+    yearBounds: context.yearBounds,
+    withinYear: context.withinYear,
+    isFutureWork: context.isFutureWork,
+    currencySymbol: context.currencySymbol,
+    getDesktopStorageInfo: () => context.desktopStorageInfo,
+    isBrowserTest: context.isBrowserTest,
+    showToast: context.showToast,
+    esc: context.esc,
+    odsSheet: context.odsSheet,
+    zipStored: context.zipStored
+  });
+}
+
 async function withTempDirectory(run) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "locum-"));
   try {
@@ -204,34 +223,45 @@ test("legacy version-1 JSON keeps existing records when settings fields are abse
 });
 
 test("the app source does not bundle account records", async () => {
-  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
-  const initialState = dashboard.match(/^      const initialState = \{([\s\S]*?)^      \};/m);
+  const renderer = await fs.readFile(path.join(__dirname, "renderer.js"), "utf8");
+  const initialState = renderer.match(/^      const initialState = \{([\s\S]*?)^      \};/m);
   assert.ok(initialState);
   for (const key of ["income", "expenses", "salary", "dividends", "pension", "taxes"]) {
     assert.match(initialState[1], new RegExp(`${key}: \\[\\]`));
   }
-  assert.doesNotMatch(dashboard, /HISTORICAL_IMPORT_GZIP|loadHistoricalImport/);
-  assert.doesNotMatch(dashboard, /Annual income target|targetInput/);
+  assert.doesNotMatch(renderer, /HISTORICAL_IMPORT_GZIP|loadHistoricalImport/);
+  assert.doesNotMatch(renderer, /Annual income target|targetInput/);
 });
 
 test("the dashboard exposes a warning-marked browser testing mode with separate local persistence", async () => {
   const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  const renderer = await fs.readFile(path.join(__dirname, "renderer.js"), "utf8");
+  const styles = await fs.readFile(path.join(__dirname, "styles.css"), "utf8");
   assert.match(dashboard, /classList\.add\(window\.accountsStorage \? "electron-app" : "browser-test"\)/);
+  assert.match(dashboard, /<link rel="stylesheet" href="styles\.css">/);
+  assert.match(dashboard, /<script src="tax\.js"><\/script>\s*<script src="exports\.js"><\/script>\s*<script src="renderer\.js"><\/script>/);
   assert.match(dashboard, /Browser testing only:[\s\S]*Do not use real account records here/);
-  assert.match(dashboard, /const isBrowserTest = !window\.accountsStorage;/);
-  assert.match(dashboard, /localStorage\.getItem\(BROWSER_STATE_KEY\)/);
-  assert.match(dashboard, /localStorage\.setItem\(BROWSER_STATE_KEY, serialized\)/);
-  assert.match(dashboard, /function exportJsonBackupFile\(\)/);
+  assert.match(renderer, /const isBrowserTest = !window\.accountsStorage;/);
+  assert.match(renderer, /localStorage\.getItem\(BROWSER_STATE_KEY\)/);
+  assert.match(renderer, /localStorage\.setItem\(BROWSER_STATE_KEY, serialized\)/);
+  assert.match(await fs.readFile(path.join(__dirname, "exports.js"), "utf8"), /function exportJsonBackupFile\(\)/);
   assert.match(dashboard, /<aside id="browserWarning"[^>]*>[\s\S]*<button class="button primary" id="loadDemoData" type="button">Load demo data<\/button>/);
-  assert.match(dashboard, /html\.browser-test #loadDemoData \{ display: inline-flex; \}/);
-  assert.match(dashboard, /#loadDemoData \{ display: none; \}/);
-  assert.match(dashboard, /fetch\(new URL\("demo-data\.json", window\.location\.href\)\)/);
-  assert.match(dashboard, /loadDemoDataButton && isBrowserTest/);
-  assert.doesNotMatch(dashboard, /if \(!window\.accountsStorage\) return;/);
+  assert.match(styles, /html\.browser-test #loadDemoData \{ display: inline-flex; \}/);
+  assert.match(styles, /#loadDemoData \{ display: none; \}/);
+  assert.match(renderer, /fetch\(new URL\("demo-data\.json", window\.location\.href\)\)/);
+  assert.match(renderer, /loadDemoDataButton && isBrowserTest/);
+  assert.doesNotMatch(renderer, /if \(!window\.accountsStorage\) return;/);
+});
+
+test("Electron packages every extracted dashboard asset", async () => {
+  const packageJson = JSON.parse(await fs.readFile(path.join(__dirname, "package.json"), "utf8"));
+  for (const file of ["styles.css", "renderer.js", "tax.js", "exports.js"]) {
+    assert.ok(packageJson.build.files.includes(file), `${file} is missing from Electron build.files`);
+  }
 });
 
 test("ODS export contains one sheet per requested workspace and all settings and backup details", async () => {
-  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  const exportSource = await fs.readFile(path.join(__dirname, "exports.js"), "utf8");
   const sheets = [];
   const context = {
     state: sampleState(),
@@ -253,7 +283,7 @@ test("ODS export contains one sheet per requested workspace and all settings and
     setTimeout() {},
     showToast() {}
   };
-  vm.runInNewContext(`${functionSource(dashboard, "exportWorkbook")}\nexportWorkbook();`, context);
+  createExportModule(exportSource, context).exportWorkbook();
 
   const exportedSheets = JSON.parse(JSON.stringify(sheets));
   assert.deepEqual(exportedSheets.map(sheet => sheet.name), [
@@ -268,7 +298,7 @@ test("ODS export contains one sheet per requested workspace and all settings and
 });
 
 test("JSON export includes the full saved state and backup metadata", async () => {
-  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  const exportSource = await fs.readFile(path.join(__dirname, "exports.js"), "utf8");
   let exported;
   class CapturedBlob {
     constructor(parts) { this.parts = parts; }
@@ -276,6 +306,7 @@ test("JSON export includes the full saved state and backup metadata", async () =
   const context = {
     state: sampleState(),
     desktopStorageInfo: { dataDirectory: "Documents\\Locum", backupCount: 4, latestBackup: "accounts-latest.json" },
+    currentYear: "2026-27",
     Blob: CapturedBlob,
     URL: {
       createObjectURL: blob => {
@@ -288,7 +319,7 @@ test("JSON export includes the full saved state and backup metadata", async () =
     setTimeout() {},
     showToast() {}
   };
-  vm.runInNewContext(`${functionSource(dashboard, "exportJsonBackupFile")}\nexportJsonBackupFile();`, context);
+  createExportModule(exportSource, context).exportJsonBackupFile();
   assert.equal(exported.app, "Locum");
   assert.deepEqual(exported.data.settings, context.state.settings);
   assert.deepEqual(exported.backups, {
@@ -299,17 +330,17 @@ test("JSON export includes the full saved state and backup metadata", async () =
 });
 
 test("currency formatting and tax estimates follow the saved settings", async () => {
-  const dashboard = await fs.readFile(path.join(__dirname, "Locum.html"), "utf8");
+  const renderer = await fs.readFile(path.join(__dirname, "renderer.js"), "utf8");
   const helperNames = ["currencySymbol", "money", "isScottishCountry", "canCalculateTaxEstimates"];
   const helperDeclarations = helperNames.map(name => {
-    const start = dashboard.indexOf(`function ${name}(`);
+    const start = renderer.indexOf(`function ${name}(`);
     assert.notEqual(start, -1, `Missing ${name} helper`);
-    const openingBrace = dashboard.indexOf("{", start);
+    const openingBrace = renderer.indexOf("{", start);
     let depth = 0;
-    for (let index = openingBrace; index < dashboard.length; index++) {
-      if (dashboard[index] === "{") depth++;
-      if (dashboard[index] === "}" && --depth === 0) {
-        return dashboard.slice(start, index + 1);
+    for (let index = openingBrace; index < renderer.length; index++) {
+      if (renderer[index] === "{") depth++;
+      if (renderer[index] === "}" && --depth === 0) {
+        return renderer.slice(start, index + 1);
       }
     }
     assert.fail(`Unclosed ${name} helper`);
@@ -335,6 +366,50 @@ test("currency formatting and tax estimates follow the saved settings", async ()
   assert.equal(helpers.canCalculateTaxEstimates(), false);
   assert.equal(helpers.currencySymbol(), "€");
   assert.match(helpers.money(1234.5), /€/);
+});
+
+test("tax module estimates use the current state and expose editable assumptions", async () => {
+  const source = await fs.readFile(path.join(__dirname, "tax.js"), "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox);
+  const state = {
+    settings: { taxInputs: { "2026-27": { salary: 18000, personalPension: 0 } } },
+    dividends: [],
+    income: [],
+    expenses: [],
+    pension: []
+  };
+  const tax = sandbox.window.LocumTax.createTaxModule({
+    getState: () => state,
+    yearBounds: () => ["2026-08-01", "2027-07-31"],
+    localDate: () => "2026-12-30",
+    currencySymbol: () => "£",
+    money: value => `£${value}`,
+    dateText: value => value,
+    currentAccountingYear: () => "2026-27",
+    taxYearForAccountingYear: () => "2026-27",
+    getCurrentYear: () => "2026-27",
+    canCalculateTaxEstimates: () => true,
+    taxCalculationNotice: () => "",
+    esc: value => String(value)
+  });
+
+  const estimate = JSON.parse(JSON.stringify(tax.estimatePersonalTax("2026-27")));
+  const { employeeNi, ...personalEstimate } = estimate;
+  assert.deepEqual(personalEstimate, {
+    salary: 18000,
+    pensionIncome: 0,
+    dividends: 0,
+    incomeTax: 1046.33,
+    payeTax: 1046.33,
+    dividendTax: 0,
+    totalTax: 1046.33
+  });
+  assert.ok(Math.abs(employeeNi - 434.4) < 1e-9);
+  assert.deepEqual(JSON.parse(JSON.stringify(tax.taxInput("2025-26"))), { salary: 0, personalPension: 0 });
+  const markup = tax.renderTaxEstimates("2026-27");
+  assert.match(markup, /Company Corporation Tax estimate/);
+  assert.match(markup, /Your personal tax estimate/);
 });
 
 test("invalid state is not written", async () => {

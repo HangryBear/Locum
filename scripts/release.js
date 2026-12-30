@@ -50,18 +50,18 @@ function updateProjectVersions(directory, version) {
   parseVersion(version);
   const packagePath = path.join(directory, "package.json");
   const lockPath = path.join(directory, "package-lock.json");
-  const htmlPath = path.join(directory, "Locum.html");
+  const rendererPath = path.join(directory, "renderer.js");
   const packageJson = JSON.parse(fs.readFileSync(packagePath, "utf8"));
   const lockfile = JSON.parse(fs.readFileSync(lockPath, "utf8"));
-  const html = fs.readFileSync(htmlPath, "utf8");
-  const htmlVersion = /const APP_VERSION = "([^"]+)";/g;
-  const matches = [...html.matchAll(htmlVersion)];
+  const renderer = fs.readFileSync(rendererPath, "utf8");
+  const rendererVersion = /const APP_VERSION = "([^"]+)";/g;
+  const matches = [...renderer.matchAll(rendererVersion)];
 
   if (lockfile.packages?.[""]?.version !== packageJson.version || lockfile.version !== packageJson.version) {
     throw new Error("package.json and package-lock.json versions do not match.");
   }
   if (matches.length !== 1 || matches[0][1] !== packageJson.version) {
-    throw new Error("Locum.html and package.json versions do not match, or the app version marker is missing.");
+    throw new Error("renderer.js and package.json versions do not match, or the app version marker is missing.");
   }
 
   packageJson.version = version;
@@ -69,7 +69,7 @@ function updateProjectVersions(directory, version) {
   lockfile.packages[""].version = version;
   writeJsonPreservingLineEndings(packagePath, packageJson, fs.readFileSync(packagePath, "utf8"));
   writeJsonPreservingLineEndings(lockPath, lockfile, fs.readFileSync(lockPath, "utf8"));
-  fs.writeFileSync(htmlPath, html.replace(htmlVersion, `const APP_VERSION = "${version}";`));
+  fs.writeFileSync(rendererPath, renderer.replace(rendererVersion, `const APP_VERSION = "${version}";`));
 }
 
 function run(command, args, options = {}) {

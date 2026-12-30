@@ -30,7 +30,7 @@ test("version update keeps package, lockfile, and dashboard markers in sync", ()
       version: "1.3.1",
       packages: { "": { version: "1.3.1" } }
     }, null, 2)}\r\n`);
-    fs.writeFileSync(path.join(directory, "Locum.html"), 'const APP_VERSION = "1.3.1";');
+    fs.writeFileSync(path.join(directory, "renderer.js"), 'const APP_VERSION = "1.3.1";');
 
     updateProjectVersions(directory, "1.3.2");
 
@@ -42,7 +42,7 @@ test("version update keeps package, lockfile, and dashboard markers in sync", ()
     assert.equal(lockfile.version, "1.3.2");
     assert.equal(lockfile.packages[""].version, "1.3.2");
     assert.ok(!lockText.replace(/\r\n/g, "").includes("\n"));
-    assert.match(fs.readFileSync(path.join(directory, "Locum.html"), "utf8"), /APP_VERSION = "1\.3\.2"/);
+    assert.match(fs.readFileSync(path.join(directory, "renderer.js"), "utf8"), /APP_VERSION = "1\.3\.2"/);
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
   }
@@ -56,7 +56,7 @@ test("version update rejects mismatched project versions", () => {
       version: "1.3.0",
       packages: { "": { version: "1.3.0" } }
     }));
-    fs.writeFileSync(path.join(directory, "Locum.html"), 'const APP_VERSION = "1.3.1";');
+    fs.writeFileSync(path.join(directory, "renderer.js"), 'const APP_VERSION = "1.3.1";');
     assert.throws(() => updateProjectVersions(directory, "1.3.2"), /versions do not match/);
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
